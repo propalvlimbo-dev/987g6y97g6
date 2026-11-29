@@ -1,0 +1,1 @@
+package org.bukkit.event.player;import org.bukkit.Location;import org.bukkit.entity.Player;public class PlayerRespawnEvent{private final Player p;public Location loc;public PlayerRespawnEvent(Player p,Location l){this.p=p;loc=l;}public Player getPlayer(){return p;}public void setRespawnLocation(Location l){loc=l;}}

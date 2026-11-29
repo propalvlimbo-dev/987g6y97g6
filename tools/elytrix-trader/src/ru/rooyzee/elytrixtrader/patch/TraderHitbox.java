@@ -32,7 +32,7 @@ public final class TraderHitbox implements Listener {
  }
  public static void remove(TraderInstance npc){Target t=TARGETS.remove(npc);if(t!=null)t.close();}
  public static void stopAll(Main plugin){for(TraderInstance npc:new ArrayList<>(TARGETS.keySet())){Target t=TARGETS.get(npc);if(t!=null&&t.plugin==plugin)remove(npc);}}
- @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+ @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=false)
  public void interact(PlayerInteractEntityEvent event){
   Target t=BY_ENTITY.get(event.getRightClicked().getUniqueId());
   if(t==null||t.plugin!=plugin)return;

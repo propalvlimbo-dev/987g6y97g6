@@ -1,0 +1,1 @@
+package org.bukkit;public class Location implements Cloneable {private final World world;public Location(World w){world=w;}public World getWorld(){return world;}public Location clone(){return new Location(world);}}

@@ -1,0 +1,1 @@
+package org.bukkit;import java.util.List;import org.bukkit.plugin.PluginManager;public class Bukkit {public static PluginManager manager;public static List<World> worlds;public static PluginManager getPluginManager(){return manager;}public static List<World> getWorlds(){return worlds;}}

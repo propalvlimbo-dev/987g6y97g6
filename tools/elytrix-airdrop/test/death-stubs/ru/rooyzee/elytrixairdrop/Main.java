@@ -1,0 +1,1 @@
+package ru.rooyzee.elytrixairdrop;import java.util.logging.Logger;import org.bukkit.plugin.Plugin;public class Main implements Plugin{public boolean isEnabled(){return true;}public Logger getLogger(){return Logger.getLogger("death-test");}}

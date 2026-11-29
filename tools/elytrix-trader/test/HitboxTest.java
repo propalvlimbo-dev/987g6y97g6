@@ -20,11 +20,11 @@ public class HitboxTest {
  static void check(boolean b){if(!b)throw new AssertionError();}
  static PlayerInteractEntityEvent event(Person p,Entity e,EquipmentSlot hand){return new PlayerInteractEntityEvent(p,e,hand);}
  public static void main(String[] args){
-  Scheduler scheduler=new Scheduler();Manager pm=new Manager();Bukkit.scheduler=scheduler;Bukkit.manager=pm;Main plugin=new Main();TraderHitbox.install(plugin);check(pm.listener!=null);
+  Scheduler scheduler=new Scheduler();Manager pm=new Manager();Bukkit.scheduler=scheduler;Bukkit.manager=pm;Main plugin=new Main();TraderHitbox.install(plugin);check(pm.listener!=null);try{check(!TraderHitbox.class.getMethod("interact",PlayerInteractEntityEvent.class).getAnnotation(org.bukkit.event.EventHandler.class).ignoreCancelled());}catch(Exception ex){throw new AssertionError(ex);}
   WorldImpl world=new WorldImpl();TraderInstance npc=new TraderInstance();npc.loc=new Location(world,10,64,10);TraderHitbox.start(plugin,npc);check(world.entities.size()==1);Hit hit=world.entities.get(0);check(!hit.persistent&&!hit.gravity&&!hit.responsive && hit.width>.6f && hit.height>1.8f);
-  Person player=new Person();PlayerInteractEntityEvent other=event(player,new EntityBase(),EquipmentSlot.HAND);pm.listener.interact(other);check(!other.isCancelled()&&plugin.menus().calls==0);
+  Person player=new Person();PlayerInteractEntityEvent other=event(player,new EntityBase(),EquipmentSlot.HAND);pm.listener.interact(other);check(!other.isCancelled()&&plugin.menus().calls==0);other.setCancelled(true);pm.listener.interact(other);check(other.isCancelled()&&plugin.menus().calls==0);
   PlayerInteractEntityEvent off=event(player,hit,EquipmentSlot.OFF_HAND);pm.listener.interact(off);check(off.isCancelled()&&plugin.menus().calls==0);
-  PlayerInteractEntityEvent click=event(player,hit,EquipmentSlot.HAND);pm.listener.interact(click);check(click.isCancelled()&&plugin.menus().calls==1&&plugin.menus().lastTrader==npc);
+  PlayerInteractEntityEvent click=event(player,hit,EquipmentSlot.HAND);click.setCancelled(true);pm.listener.interact(click);check(click.isCancelled()&&plugin.menus().calls==1&&plugin.menus().lastTrader==npc);
   pm.listener.interact(event(player,hit,EquipmentSlot.HAND));check(plugin.menus().calls==1);
   pm.listener.quit(new PlayerQuitEvent(player));npc.despawning=true;pm.listener.interact(event(player,hit,EquipmentSlot.HAND));check(plugin.menus().calls==1);npc.despawning=false;
   world.loaded=false;scheduler.run();check(!hit.valid);pm.listener.interact(event(player,hit,EquipmentSlot.HAND));check(plugin.menus().calls==1);world.loaded=true;scheduler.run();check(world.entities.size()==2);Hit second=world.entities.get(1);pm.listener.interact(event(player,second,EquipmentSlot.HAND));check(plugin.menus().calls==2);

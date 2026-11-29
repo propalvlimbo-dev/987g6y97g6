@@ -1,0 +1,1 @@
+package org.bukkit.event.server;import org.bukkit.plugin.Plugin;public class PluginDisableEvent{private final Plugin p;public PluginDisableEvent(Plugin p){this.p=p;}public Plugin getPlugin(){return p;}}

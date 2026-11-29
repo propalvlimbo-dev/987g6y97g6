@@ -93,12 +93,12 @@ public final class FireArena implements Listener {
   if(p.isInsideVehicle())p.leaveVehicle();
   walls.put(p.getUniqueId(),FireWall.start(plugin,world,edges,p));
   p.playSound(loc,Sound.BLOCK_BEACON_ACTIVATE,0.8f,0.65f);
-  p.sendTitle(ColorUtil.colorize("&cОГНЕННЫЙ АИРДРОП"),ColorUtil.colorize("&fПреграда откроется, когда заберут лут"),5,55,10);
-  p.sendMessage(ColorUtil.colorize("&#F8BEFBАирдроп &8» &fВыход откроется, когда сундук полностью оберут."));
+  p.sendTitle(ColorUtil.colorize("&cОГНЕННЫЙ АИРДРОП"),ColorUtil.colorize("&fПосле смерти вы попадёте на спавн"),5,55,10);
+  p.sendMessage(ColorUtil.colorize("&#F8BEFBАирдроп &8» &fУйти можно после смерти или когда весь лут заберут."));
  }
  private void warn(Player p){
   long now=System.currentTimeMillis();Long last=warnings.get(p.getUniqueId());
-  if(last==null || now-last>=3000){warnings.put(p.getUniqueId(),now);p.sendMessage(ColorUtil.colorize("&#F8BEFBАирдроп &8» &cПреграда откроется после сбора всего лута!"));}
+  if(last==null || now-last>=3000){warnings.put(p.getUniqueId(),now);p.sendMessage(ColorUtil.colorize("&#F8BEFBАирдроп &8» &cУйти можно после смерти или когда весь лут заберут!"));}
  }
  private void tick(){
   if(plugin.getAirdropManager().getActive()!=event || event.isLooted()){close();return;}
@@ -136,22 +136,11 @@ public final class FireArena implements Listener {
  private void release(UUID id){locked.remove(id);respawning.remove(id);warnings.remove(id);FireWall wall=walls.remove(id);if(wall!=null)wall.close();}
  @EventHandler public void death(PlayerDeathEvent e){
   UUID id=e.getEntity().getUniqueId();if(!locked.containsKey(id))return;
-  respawning.add(id);FireWall wall=walls.remove(id);if(wall!=null)wall.close();
+  release(id);FireDeathSpawn.record(plugin,id);
  }
- /** Keep a participant in the arena after death, but never respawn into solid blocks. */
+ /** A participant exits the event on death and respawns at the server spawn. */
  @EventHandler(priority=EventPriority.HIGHEST) public void respawn(PlayerRespawnEvent e){
-  Player p=e.getPlayer();UUID id=p.getUniqueId();
-  if(!respawning.contains(id) || !locked.containsKey(id))return;
-  if(plugin.getAirdropManager().getActive()!=event || event.isLooted() || p.getGameMode()==GameMode.SPECTATOR){release(id);return;}
-  Location destination=safeRespawn(locked.get(id));
-  if(destination==null){plugin.getLogger().warning("No safe fire arena respawn; releasing "+p.getName());release(id);return;}
-  e.setRespawnLocation(destination);locked.put(id,destination.clone());respawning.remove(id);
-  Bukkit.getScheduler().runTask(plugin,()->{
-   if(plugin.getAirdropManager().getActive()!=event || event.isLooted() || !p.isOnline() || !locked.containsKey(id))return;
-   if(!eligible(p)){release(id);return;}
-   if(!inside(p.getLocation()))p.teleport(destination);
-   if(!walls.containsKey(id))walls.put(id,FireWall.start(plugin,world,edges,p));
-  });
+  // Death spawn is handled by FireDeathSpawn, independently of the event lifecycle.
  }
  private Location safeRespawn(Location previous){
   Location best=null;double score=Double.POSITIVE_INFINITY;
