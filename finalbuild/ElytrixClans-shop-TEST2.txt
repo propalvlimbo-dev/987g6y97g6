@@ -1,0 +1,1313 @@
+# Ассортимент ElytrixClans: текущие предметы, уровни и цены.
+items:
+  arrow:
+    name: '&x&F&8&B&E&F&BСтрелы'
+    material: ARROW
+    amount: 64
+    price: 4000.0
+    level: 1
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:arrow
+      count: 64
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Стрелы","underlined":false}]}'
+      schema_version: 1
+  cooked_beef:
+    name: '&x&F&8&B&E&F&BСтейк'
+    material: COOKED_BEEF
+    amount: 32
+    price: 8000.0
+    level: 1
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:cooked_beef
+      count: 32
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Стейк","underlined":false}]}'
+      schema_version: 1
+  ender_pearl_2:
+    name: '&x&F&8&B&E&F&BЖемчуг Края'
+    material: ENDER_PEARL
+    amount: 8
+    price: 10000.0
+    level: 1
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:ender_pearl
+      count: 8
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Жемчуг Края","underlined":false}]}'
+      schema_version: 1
+  iron_ingot_2:
+    name: '&x&F&8&B&E&F&BЖелезные слитки'
+    material: IRON_INGOT
+    amount: 16
+    price: 12000.0
+    level: 1
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:iron_ingot
+      count: 16
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Железные слитки","underlined":false}]}'
+      schema_version: 1
+  golden_apple:
+    name: '&x&F&8&B&E&F&BЗолотые яблоки'
+    material: GOLDEN_APPLE
+    amount: 8
+    price: 24000.0
+    level: 2
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:golden_apple
+      count: 8
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Золотые яблоки","underlined":false}]}'
+      schema_version: 1
+  experience_bottle:
+    name: '&x&F&8&B&E&F&BПузырьки опыта'
+    material: EXPERIENCE_BOTTLE
+    amount: 16
+    price: 4000.0
+    level: 2
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:experience_bottle
+      count: 16
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Пузырьки опыта","underlined":false}]}'
+      schema_version: 1
+  golden_carrot:
+    name: '&x&F&8&B&E&F&BЗолотая морковь'
+    material: GOLDEN_CARROT
+    amount: 16
+    price: 14000.0
+    level: 2
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:golden_carrot
+      count: 16
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Золотая морковь","underlined":false}]}'
+      schema_version: 1
+  lapis:
+    name: '&x&F&8&B&E&F&BЛазурит'
+    material: LAPIS_LAZULI
+    amount: 32
+    price: 8000.0
+    level: 3
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:lapis_lazuli
+      count: 32
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Лазурит","underlined":false}]}'
+      schema_version: 1
+  firework_rocket:
+    name: '&x&F&8&B&E&F&BФейерверки'
+    material: FIREWORK_ROCKET
+    amount: 16
+    price: 8000.0
+    level: 3
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:firework_rocket
+      count: 16
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Фейерверки","underlined":false}]}'
+      schema_version: 1
+  gold_ingot_2:
+    name: '&x&F&8&B&E&F&BЗолотые слитки'
+    material: GOLD_INGOT
+    amount: 8
+    price: 12000.0
+    level: 4
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:gold_ingot
+      count: 8
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Золотые слитки","underlined":false}]}'
+      schema_version: 1
+  obsidian:
+    name: '&x&F&8&B&E&F&BОбсидиан'
+    material: OBSIDIAN
+    amount: 16
+    price: 16000.0
+    level: 4
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:obsidian
+      count: 16
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Обсидиан","underlined":false}]}'
+      schema_version: 1
+  diamond:
+    name: '&x&F&8&B&E&F&BАлмазы'
+    material: DIAMOND
+    amount: 8
+    price: 28000.0
+    level: 4
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:diamond
+      count: 8
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Алмазы","underlined":false}]}'
+      schema_version: 1
+  book_unbreaking3:
+    name: '&x&F&8&B&E&F&BКнига «Прочность III»'
+    material: ENCHANTED_BOOK
+    amount: 1
+    price: 75000.0
+    level: 5
+    editor: true
+    stored-enchant:
+    - unbreaking:3
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:enchanted_book
+      count: 1
+      components:
+        minecraft:stored_enchantments: '{"minecraft:unbreaking":3}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Книга «Прочность III»","underlined":false}]}'
+      schema_version: 1
+  shulker_box:
+    name: '&x&F&8&B&E&F&BШалкер'
+    material: SHULKER_BOX
+    amount: 1
+    price: 65000.0
+    level: 5
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:shulker_box
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Шалкер","underlined":false}]}'
+      schema_version: 1
+  totem_of_undying:
+    name: '&x&F&8&B&E&F&BТотем бессмертия'
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    price: 35000.0
+    level: 6
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:totem_of_undying
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Тотем бессмертия","underlined":false}]}'
+      schema_version: 1
+  book_mending:
+    name: '&x&F&8&B&E&F&BКнига «Починка»'
+    material: ENCHANTED_BOOK
+    amount: 1
+    price: 125000.0
+    level: 6
+    editor: true
+    stored-enchant:
+    - mending:1
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:enchanted_book
+      count: 1
+      components:
+        minecraft:stored_enchantments: '{"minecraft:mending":1}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Книга «Починка»","underlined":false}]}'
+      schema_version: 1
+  potion_4:
+    name: '&x&F&8&B&E&F&B« Зелье Войны »'
+    material: POTION
+    amount: 1
+    price: 40000.0
+    level: 7
+    editor: true
+    potion-effects:
+    - INCREASE_DAMAGE:1:1800
+    - SPEED:1:1800
+    - FIRE_RESISTANCE:0:9600
+    effect: INCREASE_DAMAGE
+    amplifier: 2
+    duration: 9
+    potion-color: 199,242,0
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:potion
+      count: 1
+      components:
+        minecraft:max_stack_size: '64'
+        minecraft:potion_contents: '{custom_color:13103616,custom_effects:[{amplifier:1b,duration:1800,id:"minecraft:strength",show_icon:1b},{amplifier:1b,duration:1800,id:"minecraft:speed",show_icon:1b},{duration:9600,id:"minecraft:fire_resistance",show_icon:1b}],potion:"minecraft:water"}'
+        minecraft:custom_data: '{PublicBukkitValues:{"executableitems:ei-id":"potion_voina","score:usage":1}}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"« Зелье Войны »","underlined":false}]}'
+      schema_version: 1
+  book_fortune3:
+    name: '&x&F&8&B&E&F&BКнига «Удача III»'
+    material: ENCHANTED_BOOK
+    amount: 1
+    price: 140000.0
+    level: 7
+    editor: true
+    stored-enchant:
+    - fortune:3
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:enchanted_book
+      count: 1
+      components:
+        minecraft:stored_enchantments: '{"minecraft:fortune":3}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Книга «Удача III»","underlined":false}]}'
+      schema_version: 1
+  totem_of_undying_2:
+    name: '&x&F&8&B&E&F&B« Тотем доктора »'
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    price: 115000.0
+    level: 7
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B┃'
+    - '&x&F&8&B&E&F&B┃ Условие: В левой руке'
+    - '&x&F&8&B&E&F&B┃ Бонус: +4 к макс. здоровью'
+    - '&x&F&8&B&E&F&B┃'
+    enchant:
+    - feather_falling:6
+    flags:
+    - HIDE_ENCHANTS
+    - HIDE_ATTRIBUTES
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:totem_of_undying
+      count: 1
+      components:
+        minecraft:attribute_modifiers: '[{amount:4.0d,id:"minecraft:29f6243e-09ad-4a4b-b98e-fd0a3118a624",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+        minecraft:lore: '[{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃
+          Условие: В левой руке","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃ Бонус: +4
+          к макс. здоровью","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃","underlined":false}]}]'
+        minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments","minecraft:attribute_modifiers"]}'
+        minecraft:enchantments: '{"minecraft:feather_falling":6}'
+        minecraft:custom_data: '{PublicBukkitValues:{"executableitems:ei-id":"totem2","score:usage":1}}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"« Тотем доктора »","underlined":false}]}'
+      schema_version: 1
+  netherite_scrap:
+    name: '&x&F&8&B&E&F&BОбломки незерита'
+    material: NETHERITE_SCRAP
+    amount: 2
+    price: 110000.0
+    level: 7
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:netherite_scrap
+      count: 2
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Обломки незерита","underlined":false}]}'
+      schema_version: 1
+  player_head:
+    name: '&x&F&8&B&E&F&B« Шар Солнца »'
+    material: PLAYER_HEAD
+    amount: 1
+    price: 400000.0
+    level: 9
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B┃'
+    - '&x&F&8&B&E&F&B┃ +4 к урону'
+    - '&x&F&8&B&E&F&B┃ -2 к броне'
+    - '&x&F&8&B&E&F&B┃ Минус: 10% шанс загореться после удара (сквозь огнестойкость)'
+    - '&x&F&8&B&E&F&B┃'
+    - '&x&F&8&B&E&F&B┃ Пробуждение: 0/15 убийств'
+    - '&x&F&8&B&E&F&B┃ После: Сила I, Скорость II, Огнестойкость I'
+    - '&x&F&8&B&E&F&B┃'
+    - '&x&F&8&B&E&F&B● Работает во второй руке'
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:player_head
+      count: 1
+      components:
+        minecraft:profile: '{id:[I;-2098473934,472789801,-1214757364,-1409783097],name:"elytrix",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I4OTA0MjA4MmJiN2E3NjE4Yjc4NGVlNzYwNWExMzRjNTg4MzRlMjFlMzc0Yzg4ODkzNzE2MTA1N2Y2YzcifX19"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃
+          +4 к урону","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃ -2 к броне","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃
+          Минус: 10% шанс загореться после удара (сквозь огнестойкость)","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃
+          Пробуждение: 0/15 убийств","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃ После:
+          Сила I, Скорость II, Огнестойкость I","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"┃","underlined":false}]},{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"●
+          Работает во второй руке","underlined":false}]}]'
+        minecraft:custom_model_data: '{floats:[3.0f]}'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"shar3","elytrixitem:rune_kills":0}}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"« Шар Солнца »","underlined":false}]}'
+      schema_version: 1
+  netherite_ingot:
+    name: '&x&F&8&B&E&F&BНезеритовый слиток'
+    material: NETHERITE_INGOT
+    amount: 1
+    price: 260000.0
+    level: 9
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:netherite_ingot
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Незеритовый слиток","underlined":false}]}'
+      schema_version: 1
+  netherite_pickaxe:
+    name: '&x&F&8&B&E&F&BНезеритовая кирка'
+    material: NETHERITE_PICKAXE
+    amount: 1
+    price: 350000.0
+    level: 10
+    editor: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:netherite_pickaxe
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Незеритовая кирка","underlined":false}]}'
+      schema_version: 1
+  potion:
+    name: '&x&F&8&B&E&F&BЗелье скорости II'
+    material: POTION
+    amount: 1
+    price: 100000.0
+    level: 1
+    editor: true
+    potion-type: SWIFTNESS
+    potion-extended: false
+    potion-upgraded: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:potion
+      count: 1
+      components:
+        minecraft:potion_contents: '{potion:"minecraft:strong_swiftness"}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Зелье скорости II","underlined":false}]}'
+        minecraft:max_stack_size: '64'
+      schema_version: 1
+  potion_2:
+    name: '&x&F&8&B&E&F&BЗелье силы II'
+    material: POTION
+    amount: 1
+    price: 100000.0
+    level: 1
+    editor: true
+    potion-type: STRENGTH
+    potion-extended: false
+    potion-upgraded: true
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:potion
+      count: 1
+      components:
+        minecraft:potion_contents: '{potion:"minecraft:strong_strength"}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Зелье силы II","underlined":false}]}'
+        minecraft:max_stack_size: '64'
+      schema_version: 1
+  potion_3:
+    name: '&x&F&8&B&E&F&BЗелье огнестойкости'
+    material: POTION
+    amount: 1
+    price: 100000.0
+    level: 1
+    editor: true
+    potion-type: FIRE_RESISTANCE
+    potion-extended: true
+    potion-upgraded: false
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:potion
+      count: 1
+      components:
+        minecraft:potion_contents: '{potion:"minecraft:long_fire_resistance"}'
+        minecraft:custom_name: '{"text":"","extra":[{"bold":false,"color":"#F8BEFB","italic":false,"obfuscated":false,"strikethrough":false,"text":"Зелье огнестойкости","underlined":false}]}'
+        minecraft:max_stack_size: '64'
+      schema_version: 1
+  fire_charge:
+    name: '&7« &x&F&F&6&B&6&BВзрывная ловушка &7»'
+    material: FIRE_CHARGE
+    amount: 1
+    price: 60000.0
+    level: 5
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B&l┃ &fТип: &x&F&F&6&B&6&BАртефакт'
+    - '&x&F&8&B&E&F&B&l┃ &fРадиус урона: &x&F&F&6&B&6&B3 блоков'
+    - '&x&F&8&B&E&F&B&l┃ &fДействует: &x&F&F&6&B&6&B20 секунд'
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&7● &fСоздаёт укреплённый метеоритный кратер'
+    - '&7● &fНе позволяет выбраться из ловушки'
+    - '&7● &fРезко выбрасывает игроков одним импульсом'
+    - '&7● &fНажмите ПКМ для активации'
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:fire_charge
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"text":"« ","italic":false,"color":"gray"},{"text":"Взрывная ловушка ","italic":false,"color":"#FF6B6B"},{"text":"»","italic":false,"color":"gray"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Тип: ","italic":false,"color":"white"},{"text":"Артефакт","italic":false,"color":"#FF6B6B"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Радиус урона: ","italic":false,"color":"white"},{"text":"3 блоков","italic":false,"color":"#FF6B6B"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Действует: ","italic":false,"color":"white"},{"text":"20 секунд","italic":false,"color":"#FF6B6B"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"● ","italic":false,"color":"gray"},{"text":"Создаёт укреплённый метеоритный кратер","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"●
+          ","italic":false,"color":"gray"},{"text":"Не позволяет выбраться из ловушки","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"● ","italic":false,"color":"gray"},{"text":"Резко
+          выбрасывает игроков одним импульсом","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"● ","italic":false,"color":"gray"},{"text":"Нажмите ПКМ для активации","italic":false,"color":"white"}]}]'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"explosive_trap"}}'
+      schema_version: 1
+  ender_eye:
+    name: '&7« &x&8&C&5&1&9&6Анти-Пёрл &7»'
+    material: ENDER_EYE
+    amount: 1
+    price: 90000.0
+    level: 6
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &fТип: &x&8&C&5&1&9&6Артефакт'
+    - '&x&F&8&B&E&F&B&l┃ &fРадиус: &x&F&8&B&E&F&B15 блоков'
+    - '&x&F&8&B&E&F&B&l┃ &fДлительность: &x&F&8&B&E&F&B30 секунд'
+    - '&x&F&8&B&E&F&B&l┃ &fПерезарядка: &x&F&8&B&E&F&B60 секунд'
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&7● &fБлокирует эндер-жемчуг у чужих игроков'
+    - '&7● &fНажмите ПКМ для активации'
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:ender_eye
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"text":"« ","italic":false,"color":"gray"},{"text":"Анти-Пёрл ","italic":false,"color":"#8C5196"},{"text":"»","italic":false,"color":"gray"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Тип:
+          ","italic":false,"color":"white"},{"text":"Артефакт","italic":false,"color":"#8C5196"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Радиус:
+          ","italic":false,"color":"white"},{"text":"15 блоков","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Длительность:
+          ","italic":false,"color":"white"},{"text":"30 секунд","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Перезарядка:
+          ","italic":false,"color":"white"},{"text":"60 секунд","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"●
+          ","italic":false,"color":"gray"},{"text":"Блокирует эндер-жемчуг у чужих игроков","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"● ","italic":false,"color":"gray"},{"text":"Нажмите
+          ПКМ для активации","italic":false,"color":"white"}]}]'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"anti_pearl"}}'
+      schema_version: 1
+  player_head_3:
+    name: '&x&F&8&B&E&F&B«&x&F&5&B&E&F&B &x&F&2&B&E&F&BШ&x&E&E&B&F&F&Bа&x&E&B&B&F&F&Bр&x&E&8&B&F&F&B &x&E&5&B&F&F&BН&x&E&2&C&0&F&Bо&x&D&E&C&0&F&Bв&x&D&B&C&0&F&Bи&x&D&8&C&0&F&Bч&x&D&5&C&0&F&Bк&x&D&1&C&1&F&Bа&x&C&E&C&1&F&B
+      &x&C&B&C&1&F&B»'
+    material: PLAYER_HEAD
+    amount: 1
+    price: 100000.0
+    level: 4
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &f+1 к урону'
+    - '&x&F&8&B&E&F&B&l┃ &f+2 к броне'
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &fПробуждение: &x&F&8&B&E&F&B0/5 &fубийств'
+    - '&x&F&8&B&E&F&B&l┃ &fПосле: &x&F&8&B&E&F&BСкорость I&7, &x&F&8&B&E&F&BОгнестойкость I'
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&7● &fРаботает во второй руке'
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:player_head
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"text":"«","italic":false,"color":"#F8BEFB"},{"text":" ","italic":false,"color":"#F5BEFB"},{"text":"Ш","italic":false,"color":"#F2BEFB"},{"text":"а","italic":false,"color":"#EEBFFB"},{"text":"р","italic":false,"color":"#EBBFFB"},{"text":"
+          ","italic":false,"color":"#E8BFFB"},{"text":"Н","italic":false,"color":"#E5BFFB"},{"text":"о","italic":false,"color":"#E2C0FB"},{"text":"в","italic":false,"color":"#DEC0FB"},{"text":"и","italic":false,"color":"#DBC0FB"},{"text":"ч","italic":false,"color":"#D8C0FB"},{"text":"к","italic":false,"color":"#D5C0FB"},{"text":"а","italic":false,"color":"#D1C1FB"},{"text":"
+          ","italic":false,"color":"#CEC1FB"},{"text":"»","italic":false,"color":"#CBC1FB"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"+1
+          к урону","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"+2 к броне","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Пробуждение: ","italic":false,"color":"white"},{"text":"0/5
+          ","italic":false,"color":"#F8BEFB"},{"text":"убийств","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"После:
+          ","italic":false,"color":"white"},{"text":"Скорость I","italic":false,"color":"#F8BEFB"},{"text":", ","italic":false,"color":"gray"},{"text":"Огнестойкость I","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"● ","italic":false,"color":"gray"},{"text":"Работает во второй руке","italic":false,"color":"white"}]}]'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"shar1","elytrixitem:rune_kills":0}}'
+        minecraft:profile: '{id:[I;-821077316,-1698221004,-2131607365,-621285806],name:"elytrix",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzE0NWZkMmMzNzM2YWY0YmQyODExMjk2NjYxZTBjYjQ5YmFiMmNmYTY1ZjVjOWU1OThhYTQzYmViZmExZWEzNjgifX19"}]}'
+        minecraft:custom_model_data: '{floats:[3.0f]}'
+      schema_version: 1
+  totem_of_undying_3:
+    name: '&x&F&8&B&E&F&B«&x&F&5&B&E&F&B &x&F&2&B&E&F&BТ&x&F&0&B&F&F&Bо&x&E&D&B&F&F&Bт&x&E&A&B&F&F&Bе&x&E&7&B&F&F&Bм&x&E&4&B&F&F&B &x&E&2&C&0&F&Bд&x&D&F&C&0&F&Bо&x&D&C&C&0&F&Bк&x&D&9&C&0&F&Bт&x&D&6&C&0&F&Bо&x&D&3&C&0&F&Bр&x&D&1&C&1&F&Bа&x&C&E&C&1&F&B
+      &x&C&B&C&1&F&B»'
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    price: 115000.0
+    level: 7
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &fУсловие: &x&F&8&B&E&F&BВ левой руке'
+    - '&x&F&8&B&E&F&B&l┃ &fБонус: &x&F&8&B&E&F&B+4 к макс. здоровью'
+    - '&x&F&8&B&E&F&B&l┃ '
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:totem_of_undying
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"text":"«","italic":false,"color":"#F8BEFB"},{"text":" ","italic":false,"color":"#F5BEFB"},{"text":"Т","italic":false,"color":"#F2BEFB"},{"text":"о","italic":false,"color":"#F0BFFB"},{"text":"т","italic":false,"color":"#EDBFFB"},{"text":"е","italic":false,"color":"#EABFFB"},{"text":"м","italic":false,"color":"#E7BFFB"},{"text":"
+          ","italic":false,"color":"#E4BFFB"},{"text":"д","italic":false,"color":"#E2C0FB"},{"text":"о","italic":false,"color":"#DFC0FB"},{"text":"к","italic":false,"color":"#DCC0FB"},{"text":"т","italic":false,"color":"#D9C0FB"},{"text":"о","italic":false,"color":"#D6C0FB"},{"text":"р","italic":false,"color":"#D3C0FB"},{"text":"а","italic":false,"color":"#D1C1FB"},{"text":"
+          ","italic":false,"color":"#CEC1FB"},{"text":"»","italic":false,"color":"#CBC1FB"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Условие:
+          ","italic":false,"color":"white"},{"text":"В левой руке","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Бонус:
+          ","italic":false,"color":"white"},{"text":"+4 к макс. здоровью","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]}]'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"totem2"}}'
+        minecraft:enchantment_glint_override: 1b
+      schema_version: 1
+  totem_of_undying_4:
+    name: '&x&F&8&B&E&F&B«&x&F&5&B&E&F&B &x&F&2&B&E&F&BТ&x&F&0&B&F&F&Bо&x&E&D&B&F&F&Bт&x&E&A&B&F&F&Bе&x&E&7&B&F&F&Bм&x&E&4&B&F&F&B &x&E&2&C&0&F&Bв&x&D&F&C&0&F&Bа&x&D&C&C&0&F&Bр&x&D&9&C&0&F&Bд&x&D&6&C&0&F&Bе&x&D&3&C&0&F&Bн&x&D&1&C&1&F&Bа&x&C&E&C&1&F&B
+      &x&C&B&C&1&F&B»'
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    price: 220000.0
+    level: 8
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &fУсловие: &x&F&8&B&E&F&BВ левой руке'
+    - '&x&F&8&B&E&F&B&l┃ &fБонус: &x&F&8&B&E&F&B+3 к броне'
+    - '&x&F&8&B&E&F&B&l┃ &fБонус: &x&F&8&B&E&F&B+2 к урону'
+    - '&x&F&8&B&E&F&B&l┃ '
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:totem_of_undying
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"text":"«","italic":false,"color":"#F8BEFB"},{"text":" ","italic":false,"color":"#F5BEFB"},{"text":"Т","italic":false,"color":"#F2BEFB"},{"text":"о","italic":false,"color":"#F0BFFB"},{"text":"т","italic":false,"color":"#EDBFFB"},{"text":"е","italic":false,"color":"#EABFFB"},{"text":"м","italic":false,"color":"#E7BFFB"},{"text":"
+          ","italic":false,"color":"#E4BFFB"},{"text":"в","italic":false,"color":"#E2C0FB"},{"text":"а","italic":false,"color":"#DFC0FB"},{"text":"р","italic":false,"color":"#DCC0FB"},{"text":"д","italic":false,"color":"#D9C0FB"},{"text":"е","italic":false,"color":"#D6C0FB"},{"text":"н","italic":false,"color":"#D3C0FB"},{"text":"а","italic":false,"color":"#D1C1FB"},{"text":"
+          ","italic":false,"color":"#CEC1FB"},{"text":"»","italic":false,"color":"#CBC1FB"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Условие:
+          ","italic":false,"color":"white"},{"text":"В левой руке","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Бонус:
+          ","italic":false,"color":"white"},{"text":"+3 к броне","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Бонус:
+          ","italic":false,"color":"white"},{"text":"+2 к урону","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]}]'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"totem4"}}'
+        minecraft:enchantment_glint_override: 1b
+      schema_version: 1
+  player_head_2:
+    name: '&x&F&8&B&E&F&B«&x&F&4&B&E&F&B &x&F&0&B&F&F&BШ&x&E&C&B&F&F&Bа&x&E&8&B&F&F&Bр&x&E&4&B&F&F&B &x&D&F&C&0&F&BЗ&x&D&B&C&0&F&Bм&x&D&7&C&0&F&Bе&x&D&3&C&0&F&Bи&x&C&F&C&1&F&B &x&C&B&C&1&F&B»'
+    material: PLAYER_HEAD
+    amount: 1
+    price: 180000.0
+    level: 6
+    editor: true
+    lore:
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &f+1 к урону'
+    - '&x&F&8&B&E&F&B&l┃ &f+1 к броне'
+    - '&x&F&8&B&E&F&B&l┃ &f+2 к здоровью'
+    - '&x&F&8&B&E&F&B&l┃ &cМинус: &x&F&8&B&E&F&B5% шанс отравления после удара'
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&x&F&8&B&E&F&B&l┃ &fПробуждение: &x&F&8&B&E&F&B0/10 &fубийств'
+    - '&x&F&8&B&E&F&B&l┃ &fПосле: &x&F&8&B&E&F&BСила I&7, &x&F&8&B&E&F&BСкорость I&7, &x&F&8&B&E&F&BОгнестойкость I'
+    - '&x&F&8&B&E&F&B&l┃ '
+    - '&7● &fРаботает во второй руке'
+    item-snapshot:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:player_head
+      count: 1
+      components:
+        minecraft:custom_name: '{"text":"","extra":[{"text":"«","italic":false,"color":"#F8BEFB"},{"text":" ","italic":false,"color":"#F4BEFB"},{"text":"Ш","italic":false,"color":"#F0BFFB"},{"text":"а","italic":false,"color":"#ECBFFB"},{"text":"р","italic":false,"color":"#E8BFFB"},{"text":"
+          ","italic":false,"color":"#E4BFFB"},{"text":"З","italic":false,"color":"#DFC0FB"},{"text":"м","italic":false,"color":"#DBC0FB"},{"text":"е","italic":false,"color":"#D7C0FB"},{"text":"и","italic":false,"color":"#D3C0FB"},{"text":"
+          ","italic":false,"color":"#CFC1FB"},{"text":"»","italic":false,"color":"#CBC1FB"}]}'
+        minecraft:lore: '[{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"+1
+          к урону","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"+1 к броне","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true},{"text":"+2 к здоровью","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Минус:
+          ","italic":false,"color":"red"},{"text":"5% шанс отравления после удара","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃ ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true},{"text":"Пробуждение: ","italic":false,"color":"white"},{"text":"0/10 ","italic":false,"color":"#F8BEFB"},{"text":"убийств","italic":false,"color":"white"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true},{"text":"После: ","italic":false,"color":"white"},{"text":"Сила I","italic":false,"color":"#F8BEFB"},{"text":", ","italic":false,"color":"gray"},{"text":"Скорость
+          I","italic":false,"color":"#F8BEFB"},{"text":", ","italic":false,"color":"gray"},{"text":"Огнестойкость I","italic":false,"color":"#F8BEFB"}]},{"text":"","extra":[{"text":"┃
+          ","italic":false,"color":"#F8BEFB","bold":true}]},{"text":"","extra":[{"text":"● ","italic":false,"color":"gray"},{"text":"Работает во второй руке","italic":false,"color":"white"}]}]'
+        minecraft:custom_data: '{PublicBukkitValues:{"elytrixitem:custom_item_id":"shar2","elytrixitem:rune_kills":0}}'
+        minecraft:profile: '{id:[I;2108913084,947466616,-1954146913,-901255936],name:"elytrix",properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzUxYjRiMjAxODlkOTAyYmM2YzNmYWJlMjNkOWY1Nzg2OTdmNTQ0Y2Y0MTUzMTc3ODczNzQxMTgzOTNkYTQifX19"}]}'
+        minecraft:custom_model_data: '{floats:[3.0f]}'
+      schema_version: 1
+kits:
+  kit1:
+    name: '&#F8BEFBНабор 1 Уровня'
+    material: WHITE_SHULKER_BOX
+    price: 200000
+    level: 1
+    cooldown: 900
+    items:
+    - material: DIAMOND_HELMET
+      amount: 1
+      enchant:
+      - protection:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_helmet
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_CHESTPLATE
+      amount: 1
+      enchant:
+      - protection:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_chestplate
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_LEGGINGS
+      amount: 1
+      enchant:
+      - protection:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_leggings
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_BOOTS
+      amount: 1
+      enchant:
+      - feather_falling:3
+      - protection:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_boots
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:feather_falling":3,"minecraft:protection":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_SWORD
+      amount: 1
+      enchant:
+      - sharpness:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_sword
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:sharpness":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: BOW
+      amount: 1
+      enchant:
+      - power:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:bow
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:power":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: ARROW
+      amount: 64
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:arrow
+        count: 64
+        schema_version: 1
+    - material: GOLDEN_APPLE
+      amount: 8
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:golden_apple
+        count: 8
+        schema_version: 1
+    - material: COOKED_BEEF
+      amount: 64
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:cooked_beef
+        count: 64
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: STRENGTH
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_strength"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: SPEED
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_swiftness"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: FIRE_RESISTANCE
+      potion-extended: true
+      potion-upgraded: false
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:long_fire_resistance"}'
+        schema_version: 1
+  kit4:
+    name: '&#F8BEFBНабор 4 Уровня'
+    material: LIGHT_BLUE_SHULKER_BOX
+    price: 550000
+    level: 4
+    cooldown: 1800
+    items:
+    - material: DIAMOND_HELMET
+      amount: 1
+      enchant:
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_helmet
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_CHESTPLATE
+      amount: 1
+      enchant:
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_chestplate
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_LEGGINGS
+      amount: 1
+      enchant:
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_leggings
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_BOOTS
+      amount: 1
+      enchant:
+      - feather_falling:4
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_boots
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:feather_falling":4,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_SWORD
+      amount: 1
+      enchant:
+      - fire_aspect:2
+      - sharpness:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_sword
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:fire_aspect":2,"minecraft:sharpness":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: BOW
+      amount: 1
+      enchant:
+      - power:4
+      - punch:1
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:bow
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:power":4,"minecraft:punch":1,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: ARROW
+      amount: 64
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:arrow
+        count: 64
+        schema_version: 1
+    - material: GOLDEN_APPLE
+      amount: 16
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:golden_apple
+        count: 16
+        schema_version: 1
+    - material: ENDER_PEARL
+      amount: 8
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:ender_pearl
+        count: 8
+        schema_version: 1
+    - material: EXPERIENCE_BOTTLE
+      amount: 32
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:experience_bottle
+        count: 32
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: STRENGTH
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_strength"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: SPEED
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_swiftness"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: FIRE_RESISTANCE
+      potion-extended: true
+      potion-upgraded: false
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:long_fire_resistance"}'
+        schema_version: 1
+  kit7:
+    name: '&#F8BEFBНабор 7 Уровня'
+    material: PURPLE_SHULKER_BOX
+    price: 1100000
+    level: 7
+    cooldown: 2700
+    items:
+    - material: DIAMOND_HELMET
+      amount: 1
+      enchant:
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_helmet
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_CHESTPLATE
+      amount: 1
+      enchant:
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_chestplate
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_LEGGINGS
+      amount: 1
+      enchant:
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_leggings
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_BOOTS
+      amount: 1
+      enchant:
+      - feather_falling:4
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_boots
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:feather_falling":4,"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_SWORD
+      amount: 1
+      enchant:
+      - fire_aspect:2
+      - mending:1
+      - sharpness:5
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_sword
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:fire_aspect":2,"minecraft:mending":1,"minecraft:sharpness":5,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: DIAMOND_PICKAXE
+      amount: 1
+      enchant:
+      - efficiency:5
+      - mending:1
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:diamond_pickaxe
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:efficiency":5,"minecraft:mending":1,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: TOTEM_OF_UNDYING
+      amount: 2
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:totem_of_undying
+        count: 2
+        schema_version: 1
+    - material: END_CRYSTAL
+      amount: 8
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:end_crystal
+        count: 8
+        schema_version: 1
+    - material: OBSIDIAN
+      amount: 16
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:obsidian
+        count: 16
+        schema_version: 1
+    - material: GOLDEN_APPLE
+      amount: 32
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:golden_apple
+        count: 32
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: STRENGTH
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_strength"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: SPEED
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_swiftness"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: FIRE_RESISTANCE
+      potion-extended: true
+      potion-upgraded: false
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:long_fire_resistance"}'
+        schema_version: 1
+  kit10:
+    name: '&#F8BEFBНабор 10 Уровня'
+    material: BLACK_SHULKER_BOX
+    price: 2400000
+    level: 10
+    cooldown: 3600
+    items:
+    - material: NETHERITE_HELMET
+      amount: 1
+      enchant:
+      - mending:1
+      - protection:4
+      - respiration:3
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_helmet
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":4,"minecraft:respiration":3,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: NETHERITE_CHESTPLATE
+      amount: 1
+      enchant:
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_chestplate
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: NETHERITE_LEGGINGS
+      amount: 1
+      enchant:
+      - blast_protection:4
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_leggings
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:blast_protection":4,"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: NETHERITE_BOOTS
+      amount: 1
+      enchant:
+      - feather_falling:4
+      - mending:1
+      - protection:4
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_boots
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:feather_falling":4,"minecraft:mending":1,"minecraft:protection":4,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: NETHERITE_SWORD
+      amount: 1
+      enchant:
+      - fire_aspect:2
+      - looting:3
+      - mending:1
+      - sharpness:5
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_sword
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:fire_aspect":2,"minecraft:looting":3,"minecraft:mending":1,"minecraft:sharpness":5,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: NETHERITE_AXE
+      amount: 1
+      enchant:
+      - efficiency:5
+      - mending:1
+      - sharpness:5
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_axe
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:efficiency":5,"minecraft:mending":1,"minecraft:sharpness":5,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: ELYTRA
+      amount: 1
+      enchant:
+      - mending:1
+      - unbreaking:3
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:elytra
+        count: 1
+        components:
+          minecraft:enchantments: '{"minecraft:mending":1,"minecraft:unbreaking":3}'
+        schema_version: 1
+    - material: FIREWORK_ROCKET
+      amount: 32
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:firework_rocket
+        count: 32
+        schema_version: 1
+    - material: TOTEM_OF_UNDYING
+      amount: 4
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:totem_of_undying
+        count: 4
+        schema_version: 1
+    - material: END_CRYSTAL
+      amount: 16
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:end_crystal
+        count: 16
+        schema_version: 1
+    - material: GOLDEN_APPLE
+      amount: 64
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:golden_apple
+        count: 64
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: STRENGTH
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_strength"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: SPEED
+      potion-extended: false
+      potion-upgraded: true
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:strong_swiftness"}'
+        schema_version: 1
+    - material: POTION
+      amount: 1
+      potion-type: FIRE_RESISTANCE
+      potion-extended: true
+      potion-upgraded: false
+      item-snapshot:
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:potion
+        count: 1
+        components:
+          minecraft:potion_contents: '{potion:"minecraft:long_fire_resistance"}'
+        schema_version: 1
