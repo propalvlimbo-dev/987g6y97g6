@@ -1,0 +1,1 @@
+package org.bukkit.plugin.java;import java.util.logging.Logger;import org.bukkit.Server;import org.bukkit.plugin.Plugin;public class JavaPlugin implements Plugin{public void onEnable(){}public void onDisable(){}public boolean isEnabled(){return true;}public Logger getLogger(){return Logger.getLogger("test");}public Server getServer(){return null;}}

@@ -1,0 +1,6 @@
+name: ElytrixEventsHologram
+version: '1.0.0-test1'
+main: ru.elytrix.eventholo.EventHoloPlugin
+api-version: '1.19'
+depend: [PlaceholderAPI]
+softdepend: [ElytrixAirdrop, ElytrixTalisman, ElytrixTrader, DecentHolograms]

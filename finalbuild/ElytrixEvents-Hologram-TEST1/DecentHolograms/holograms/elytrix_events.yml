@@ -1,0 +1,39 @@
+# Мир world_spawn определён по предоставленным настройкам Essentials и голограмм.
+location: world_spawn:27.000:51.000:-17.000
+enabled: true
+display-range: 48
+update-range: 48
+update-interval: 20
+facing: 0.0
+down-origin: false
+pages:
+- lines:
+  - content: '&#F8BEFB&lАКТИВНЫЕ СОБЫТИЯ'
+    height: 0.34
+  - content: '&7Информация обновляется автоматически'
+    height: 0.30
+  - content: ''
+    height: 0.18
+  - content: '&#F8BEFB✦ &fАирдроп &8» %elytrixevents_airdrop_status%'
+    height: 0.30
+  - content: '&7Тип: %elytrixevents_airdrop_detail%'
+    height: 0.28
+  - content: '&7Координаты: %elytrixevents_airdrop_coords%'
+    height: 0.30
+  - content: ''
+    height: 0.18
+  - content: '&#F8BEFB✦ &fТалисман &8» %elytrixevents_talisman_status%'
+    height: 0.30
+  - content: '&7Координаты: %elytrixevents_talisman_coords%'
+    height: 0.30
+  - content: ''
+    height: 0.18
+  - content: '&#F8BEFB✦ &fОпытный торговец &8» %elytrixevents_trader_status%'
+    height: 0.30
+  - content: '&7Координаты: %elytrixevents_trader_coords%'
+    height: 0.30
+  - content: ''
+    height: 0.18
+  - content: '&fПодробнее об ивентах: &#F8BEFB/events'
+    height: 0.30
+  actions: {}
