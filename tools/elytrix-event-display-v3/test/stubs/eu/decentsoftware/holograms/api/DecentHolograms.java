@@ -1,0 +1,1 @@
+package eu.decentsoftware.holograms.api;import eu.decentsoftware.holograms.display.DisplayModule;public class DecentHolograms{public DisplayModule module;public DisplayModule getDisplayModule(){return module;}}

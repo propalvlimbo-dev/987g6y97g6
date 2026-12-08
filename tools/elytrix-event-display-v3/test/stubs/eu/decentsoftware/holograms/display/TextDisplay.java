@@ -1,0 +1,1 @@
+package eu.decentsoftware.holograms.display;import java.util.*;public class TextDisplay extends DisplayBase{public List<String> lines=new ArrayList<>();public List<String> getLines(){return lines;}public void setLine(int index,String value){lines.set(index,value);}}

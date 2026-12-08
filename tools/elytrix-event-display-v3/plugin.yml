@@ -1,0 +1,13 @@
+name: ElytrixEventsHologram
+version: '3.0.0-test3'
+main: ru.elytrix.eventdisplay.EventDisplayPlugin
+api-version: '1.19'
+depend: [DecentHolograms]
+softdepend: [ElytrixAirdrop, ElytrixTalisman, ElytrixTrader]
+commands:
+  eventholo:
+    description: Проверка состояния голограммы событий
+    permission: elytrixeventholo.admin
+permissions:
+  elytrixeventholo.admin:
+    default: op
