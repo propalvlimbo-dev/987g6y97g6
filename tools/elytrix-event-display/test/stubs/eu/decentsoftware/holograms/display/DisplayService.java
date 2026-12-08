@@ -1,0 +1,1 @@
+package eu.decentsoftware.holograms.display;import java.util.*;public class DisplayService{public Map<String,DisplayBase> all=new HashMap<>();public DisplayBase getDisplay(String s){return all.get(s);}}

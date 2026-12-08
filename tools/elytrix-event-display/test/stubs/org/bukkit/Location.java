@@ -1,0 +1,1 @@
+package org.bukkit;public class Location{private int x,y,z;public Location(int x,int y,int z){this.x=x;this.y=y;this.z=z;}public int getBlockX(){return x;}public int getBlockY(){return y;}public int getBlockZ(){return z;}}
