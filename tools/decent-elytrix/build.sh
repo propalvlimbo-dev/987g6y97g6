@@ -15,8 +15,8 @@ tmp=$(mktemp -d);trap 'rm -rf "$tmp"' EXIT;mkdir -p "$tmp/jar" "$tmp/compiled" "
 "$JAVA" -cp "$tmp/patch:$ASM" PatchDecent "$tmp/jar"
 cp -R "$tmp/compiled/ru" "$tmp/jar/"; rm -f "$tmp/jar/ru/elytrix/decent/EventFrameTest.class" "$tmp/jar/ru/elytrix/decent/StyleTest.class"
 mkdir -p "$tmp/jar/elytrix-events"
-cp "$ROOT/finalbuild/ElytrixEvents-Display-TEST3/DecentHolograms/displays/"*.yml "$tmp/jar/elytrix-events/"
+cp "$ROOT/tools/decent-elytrix/resources/"*.yml "$tmp/jar/elytrix-events/"
 sed -i 's/^folia-supported: true/folia-supported: false/' "$tmp/jar/plugin.yml"
-(cd "$tmp/jar" && zip -qr "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST1.jar" .)
-unzip -t "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST1.jar" | tail -1
-"$JAVA" -cp "$tmp/patch:$ASM" VerifyDecent "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST1.jar"
+(cd "$tmp/jar" && zip -qr "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST2.jar" .)
+unzip -t "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST2.jar" | tail -1
+"$JAVA" -cp "$tmp/patch:$ASM" VerifyDecent "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST2.jar"

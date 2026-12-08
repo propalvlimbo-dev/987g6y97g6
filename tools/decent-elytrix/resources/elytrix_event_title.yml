@@ -1,0 +1,37 @@
+type: TEXT
+location:
+  world: spawn
+  x: 27.0
+  y: 52.0
+  z: -17.0
+  yaw: 0.0
+  pitch: 0.0
+settings:
+  enabled: true
+  display-range: 48.0
+  update-interval: 4
+attributes:
+  billboard:
+    value-type: billboard_constraints
+    value: CENTER
+  scale:
+    value-type: vector3f
+    value: {x: 1.45, y: 1.45, z: 1.45}
+  background-color:
+    value-type: rgba
+    value: {red: 0, green: 0, blue: 0, alpha: 0}
+  text-shadow:
+    value-type: boolean
+    value: true
+  see-through:
+    value-type: boolean
+    value: false
+  text-opacity:
+    value-type: integer
+    value: 255
+  line-width:
+    value-type: integer
+    value: 400
+pages:
+  - lines:
+      - '&#F8BEFB&lАКТИВНЫХ НЕТ'
