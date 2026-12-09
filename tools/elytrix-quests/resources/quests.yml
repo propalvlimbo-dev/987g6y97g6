@@ -1,0 +1,323 @@
+# =============================================================
+# quests.yml — уровни, задания и награды ElytrixQuests
+#
+# Команды наград выполняются из консоли. Доступны %player%, %uuid% и,
+# если установлен PlaceholderAPI, его плейсхолдеры.
+# Для ванильных предметов используй minecraft:give. p give начисляет коины,
+# eco give выдаёт монеты; case, kit, shadowci и elytrixitem — серверные награды.
+#
+# За полное прохождение уровня отдельная мега-награда не выдаётся.
+#
+# Награда за выполненное задание выдаётся автоматически.
+# Следующее задание открывается через 3 минуты; повторно нажимать прошлое не нужно.
+# =============================================================
+
+levels:
+  1:
+    name: "Знакомства"
+    quests:
+      1:
+        name: "Изучи меню помощи"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBОткрой меню помощи"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/помощь"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f20"
+          - "&#F8BEFB&l┃ &#F8BEFBБесплатный кейс &fx1"
+        icon: PAPER
+        type: COMMAND_TRIGGER
+        trigger: "помощь"
+        amount: 1
+        rewards:
+          - "p give %player% 20"
+          - "case give %player% donfree 1"
+      2:
+        name: "Запривать территорию"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBСоздай свой первый приват"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/rg claim [название]"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &f10 000 &#F8BEFBМонет"
+          - "&#F8BEFB&l┃ &fАлмазный шлем &7(Защита IV, Прочность III)"
+        icon: WOODEN_AXE
+        type: REGION_CLAIM
+        amount: 1
+        rewards:
+          - "eco give %player% 10000"
+          - "minecraft:give %player% diamond_helmet[minecraft:enchantments={levels:{\"minecraft:protection\":4,\"minecraft:unbreaking\":3}}] 1"
+      3:
+        name: "Создай свой дом"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBУстанови точку дома"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/sethome [название]"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f30"
+        icon: RED_BED
+        type: COMMAND_TRIGGER
+        trigger: "sethome"
+        amount: 1
+        rewards:
+          - "p give %player% 30"
+      4:
+        name: "Пригласи в дом"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПригласи игрока в дом"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/invitehome <игрок> <дом>"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fАлмазный шлем &7(Защита IV, Прочность III)"
+          - "&#F8BEFB&l┃ &fАлмазные ботинки &7(Защита IV, Невесомость IV)"
+        icon: OAK_DOOR
+        type: COMMAND_TRIGGER
+        trigger: "invitehome"
+        amount: 1
+        rewards:
+          - "minecraft:give %player% diamond_helmet[minecraft:enchantments={levels:{\"minecraft:protection\":4,\"minecraft:unbreaking\":3}}] 1"
+          - "minecraft:give %player% diamond_boots[minecraft:enchantments={levels:{\"minecraft:protection\":4,\"minecraft:feather_falling\":4,\"minecraft:unbreaking\":3}}] 1"
+      5:
+        name: "Посети варп"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBТелепортируйся на любой варп"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/warp"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBБесплатный кейс &fx1"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f10"
+        icon: ENDER_PEARL
+        type: WARP_TELEPORT
+        amount: 1
+        rewards:
+          - "case give %player% donfree 1"
+          - "p give %player% 10"
+      6:
+        name: "Загляни за бесплатной наградой"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBОткрой бесплатные награды"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/free"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f20"
+        icon: CHEST
+        type: COMMAND_TRIGGER
+        trigger: "free"
+        amount: 1
+        rewards:
+          - "p give %player% 20"
+      7:
+        name: "Кит привилегии"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПолучи кит своего доната"
+          - "&#F8BEFB&l┃ &fЕсли кит на КД: &#F8BEFBЗачтётся автоматически"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f20"
+        icon: "IRON_SWORD"
+        type: "KIT_CLAIM"
+        amount: 1
+        rewards:
+          - "p give %player% 20"
+      8:
+        name: "PvP на арене"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBУбей 3 разных игроков"
+          - "&#F8BEFB&l┃ &fГде: &#F8BEFB/warp pvp"
+          - "&#F8BEFB&l┃ &fПовторные убийства: &#F8BEFBНе засчитываются"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &7« &#F8BEFBШар Новичка &7» &fx1"
+          - "&#F8BEFB&l┃ &fЗолотые яблоки &7×8"
+        icon: DIAMOND_SWORD
+        type: KILL_PLAYER_UNIQUE
+        region: "pvp"
+        amount: 3
+        rewards:
+          - "elytrixitems give %player% shar1"
+          - "minecraft:give %player% golden_apple 8"
+      9:
+        name: "Тотем бессмертия"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBИспользуй 5 тотемов"
+          - "&#F8BEFB&l┃ &fПредмет: &#F8BEFBTotem of Undying"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fНезеритовые слитки &7×2"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f15"
+        icon: "TOTEM_OF_UNDYING"
+        type: "USE_TOTEM"
+        amount: 5
+        rewards:
+          - "minecraft:give %player% netherite_ingot 2"
+          - "p give %player% 15"
+      10:
+        name: "Привязка аккаунта"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПривяжи аккаунт к Telegram"
+          - "&#F8BEFB&l┃ &fКак: &#F8BEFBнапиши /addtg и подтверди привязку в боте"
+          - "&#F8BEFB&l┃ &fЗачтётся: &#F8BEFBавтоматически после подтверждения"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f25"
+          - "&#F8BEFB&l┃ &7« &#F8BEFBШар Змеи &7» &fx1"
+          - "&#F8BEFB&l┃ &f20 000 &#F8BEFBМонет"
+        icon: NAME_TAG
+        type: ACCOUNT_LINK
+        amount: 1
+        rewards:
+          - "p give %player% 25"
+          - "elytrixitems give %player% shar2"
+          - "eco give %player% 20000"
+  2:
+    name: "Вызов"
+    quests:
+      1:
+        name: "Удача в казино"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBВыиграй в казино один раз"
+          - "&#F8BEFB&l┃ &fСтавка: &#F8BEFBЛюбая"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &f30 000 &#F8BEFBМонет"
+        icon: GOLD_INGOT
+        type: CASINO_WIN
+        amount: 1
+        rewards:
+          - "eco give %player% 30000"
+      2:
+        name: "Задание боевого пропуска"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBВыполни одно задание через /bp"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fНезеритовая кирка &7(Эффективность V, Удача III, Прочность III)"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f40"
+        icon: BOOK
+        type: BATTLEPASS_COMPLETE
+        amount: 1
+        rewards:
+          - "minecraft:give %player% netherite_pickaxe[minecraft:enchantments={levels:{\"minecraft:efficiency\":5,\"minecraft:fortune\":3,\"minecraft:unbreaking\":3}}] 1"
+          - "p give %player% 40"
+      3:
+        name: "Морской маршрут"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПроплыви 250 блоков"
+          - "&#F8BEFB&l┃ &fСчитается плавание в воде"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fНезеритовый меч &7(Острота V, Заговор огня II, Добыча III)"
+          - "&#F8BEFB&l┃ &fНезеритовые слитки &7×2"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f30"
+          - "&#F8BEFB&l┃ &f20 000 &#F8BEFBМонет"
+        icon: TRIDENT
+        type: SWIM_DISTANCE
+        amount: 250
+        rewards:
+          - "minecraft:give %player% netherite_sword[minecraft:enchantments={levels:{\"minecraft:sharpness\":5,\"minecraft:fire_aspect\":2,\"minecraft:looting\":3,\"minecraft:unbreaking\":3}}] 1"
+          - "minecraft:give %player% netherite_ingot 2"
+          - "p give %player% 30"
+          - "eco give %player% 20000"
+      4:
+        name: "Свой спавнер"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBУстанови спавнер"
+          - "&#F8BEFB&l┃ &fПредмет: &#F8BEFBSpawner"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fЗолотые яблоки &7×16"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f20"
+        icon: SPAWNER
+        type: PLACE_SPAWNER
+        amount: 1
+        rewards:
+          - "minecraft:give %player% golden_apple 16"
+          - "p give %player% 20"
+      5:
+        name: "Десять соперников"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBНанеси урон 10 разным игрокам"
+          - "&#F8BEFB&l┃ &fУбивать не нужно — важен прошедший урон"
+          - "&#F8BEFB&l┃ &fПовторные игроки не засчитываются"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &7« &#F8BEFBШар Змеи &7» &fx1"
+        icon: DIAMOND_SWORD
+        type: COMBAT_PLAYER_UNIQUE
+        amount: 10
+        rewards:
+          - "elytrixitems give %player% shar2"
+      6:
+        name: "Адский путь"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПройди в аду 2500 блоков"
+          - "&#F8BEFB&l┃ &fСчитается перемещение в мире Nether"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fЗелья огнестойкости &7×2"
+          - "&#F8BEFB&l┃ &fЭндер-жемчуг &7×16"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f30"
+        icon: NETHERRACK
+        type: NETHER_TRAVEL_DISTANCE
+        amount: 2500
+        rewards:
+          - "minecraft:give %player% potion[minecraft:potion_contents={potion:\"minecraft:fire_resistance\"}] 2"
+          - "minecraft:give %player% ender_pearl 16"
+          - "p give %player% 30"
+      7:
+        name: "Цветочная коллекция"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBСобери 8 разных видов цветов"
+          - "&#F8BEFB&l┃ &fВсе цветы должны находиться в инвентаре"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f50"
+        icon: OXEYE_DAISY
+        type: COLLECT_FLOWERS
+        amount: 8
+        rewards:
+          - "p give %player% 50"
+      8:
+        name: "Торговец на аукционе"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBВыставь 5 предметов на аукционе"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/ah sell"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fАнти-пёрлы &7×2"
+          - "&#F8BEFB&l┃ &f15 000 &#F8BEFBМонет"
+        icon: EMERALD
+        type: AUCTION_SELL
+        amount: 5
+        rewards:
+          - "elytrixitems give %player% anti_pearl 2"
+          - "eco give %player% 15000"
+      9:
+        name: "Шлем Солнца"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBСкрафти шлем Солнца"
+          - "&#F8BEFB&l┃ &fСоедини алмазный или незеритовый шлем"
+          - "&#F8BEFB&l┃ &fс книгой «Солнечные оковы»"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &7« &#F8BEFBШар Солнца &7» &fx1"
+        icon: GOLDEN_HELMET
+        type: CRAFT_SUN_HELMET
+        amount: 1
+        rewards:
+          - "elytrixitems give %player% shar3"
+      10:
+        name: "Первый капитал"
+        lore:
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBЗаработай 500 коинов"
+          - "&#F8BEFB&l┃ &fБаланс PlayerPoints: &#F8BEFB500 или больше"
+          - "&#F8BEFB&l┃ "
+          - "&#F8BEFB&l┃ &fНаграда:"
+          - "&#F8BEFB&l┃ &fВзрывные ловушки &7×6"
+          - "&#F8BEFB&l┃ &f50 000 &#F8BEFBМонет"
+        icon: GOLD_NUGGET
+        type: MONEY_BALANCE
+        amount: 500
+        rewards:
+          #- "elytrixitems give %player% explosive_trap 6"
+          - "eco give %player% 50000"
