@@ -18,6 +18,6 @@ cp -R "$tmp/compiled/ru" "$tmp/jar/"; rm -f "$tmp/jar/ru/elytrix/decent/EventFra
 mkdir -p "$tmp/jar/elytrix-events"
 cp "$ROOT/tools/decent-elytrix/resources/"*.yml "$tmp/jar/elytrix-events/"
 sed -i 's/^folia-supported: true/folia-supported: false/' "$tmp/jar/plugin.yml"
-(cd "$tmp/jar" && zip -qr "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST6.jar" .)
-unzip -t "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST6.jar" | tail -1
-"$JAVA" -cp "$tmp/patch:$ASM" VerifyDecent "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST6.jar"
+(cd "$tmp/jar" && zip -qr "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST7.jar" .)
+unzip -t "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST7.jar" | tail -1
+"$JAVA" -cp "$tmp/patch:$ASM" VerifyDecent "$ROOT/finalbuild/DecentHolograms-Elytrix-TEST7.jar"
