@@ -1,0 +1,1 @@
+package org.bukkit.entity;import org.bukkit.util.Transformation;public interface Display extends Entity{enum Billboard{CENTER}void setViewRange(float f);void setTeleportDuration(int d);Transformation getTransformation();void setTransformation(Transformation t);void setBillboard(Billboard b);}
