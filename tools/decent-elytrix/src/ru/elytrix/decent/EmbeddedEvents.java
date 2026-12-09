@@ -17,7 +17,7 @@ public final class EmbeddedEvents {
   }catch(IOException|RuntimeException ex){plugin.getLogger().warning("Elytrix displays setup: "+ex);}
  }
  public static void start(JavaPlugin plugin){stop();source=new EventSource(plugin);rotation=new EventFrame();effectFrame=0;warned=false;task=Bukkit.getScheduler().runTaskTimer(plugin,()->update(plugin),20L,4L);plugin.getLogger().info("Elytrix: голограмма событий встроена в DecentHolograms.");}
- public static void stop(){if(task!=null){task.cancel();task=null;}source=null;}
+ public static void stop(){if(task!=null){task.cancel();task=null;}HolidayEffects.clear();source=null;}
  private static void update(JavaPlugin plugin){try{
   HolidayEffects.emit(effectFrame++);
   DisplayModule module=DecentHologramsAPI.get().getDisplayModule();if(module==null)throw new IllegalStateException("Display module unavailable");DisplayService service=module.getDisplayService();DisplayBase a=service.getDisplay("elytrix_event_title"),b=service.getDisplay("elytrix_event_body");

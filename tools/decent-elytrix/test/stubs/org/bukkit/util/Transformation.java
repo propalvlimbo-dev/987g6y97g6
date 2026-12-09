@@ -1,0 +1,1 @@
+package org.bukkit.util;import org.joml.Vector3f;public class Transformation{private Vector3f scale=new Vector3f(),translation=new Vector3f();public Vector3f getScale(){return scale;}public Vector3f getTranslation(){return translation;}}

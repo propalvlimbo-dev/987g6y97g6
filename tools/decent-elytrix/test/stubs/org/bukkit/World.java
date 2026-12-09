@@ -1,1 +1,1 @@
-package org.bukkit;import java.util.List;import org.bukkit.entity.Player;public interface World{boolean isChunkLoaded(int x,int z);List<Player> getPlayers();}
+package org.bukkit;import java.util.function.Consumer;import org.bukkit.entity.Entity;public interface World{boolean isChunkLoaded(int x,int z);<T extends Entity> T spawn(Location location,Class<T> clazz,Consumer<? super T> init);}

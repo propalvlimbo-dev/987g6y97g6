@@ -1,0 +1,1 @@
+package org.bukkit.entity;import org.bukkit.block.data.BlockData;import org.bukkit.util.Transformation;public interface BlockDisplay extends Entity{void setBlock(BlockData data);void setViewRange(float range);void setTeleportDuration(int duration);Transformation getTransformation();void setTransformation(Transformation t);}

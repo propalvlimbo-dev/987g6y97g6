@@ -1,0 +1,1 @@
+package org.bukkit.entity;import org.bukkit.Location;import org.bukkit.World;public interface Entity{void setPersistent(boolean b);void setGravity(boolean b);boolean isValid();World getWorld();boolean teleport(Location l);void remove();}
