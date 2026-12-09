@@ -1,0 +1,1 @@
+package org.bukkit.entity;import org.bukkit.Location;import org.bukkit.Particle;public interface Player{Location getLocation();void spawnParticle(Particle p,double x,double y,double z,int count,double dx,double dy,double dz,double extra);<T> void spawnParticle(Particle p,double x,double y,double z,int count,double dx,double dy,double dz,double extra,T data);}
