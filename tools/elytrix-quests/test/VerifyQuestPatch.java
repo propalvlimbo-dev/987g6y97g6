@@ -26,7 +26,7 @@ public final class VerifyQuestPatch {
         require(plugin.contains("name: ElytrixQuests"), "plugin name changed");
         require(plugin.contains("main: ru.rooyzee.elytrixquests.Main"), "main class changed");
         require(plugin.contains("api-version: '1.21.4'"), "api-version is not 1.21.4");
-        require(plugin.contains("version: '1.0.0-1.21.4-test2'"), "test version missing");
+        require(plugin.contains("version: '1.0.0-1.21.4-test3'"), "test version missing");
 
         String quests = text(entries, "quests.yml");
         require(quests.contains("elytrixitems give %player% shar1"), "uploaded shar1 reward missing");
@@ -136,7 +136,43 @@ public final class VerifyQuestPatch {
         }
         require(newYearTexture, "new year head texture missing");
 
+        MethodNode quitMethod = method(quit, "onQuit");
+        boolean interfaceUuidCall = false;
+        for (AbstractInsnNode insn : quitMethod.instructions) {
+            if (insn instanceof MethodInsnNode call
+                    && call.getOpcode() == Opcodes.INVOKEINTERFACE
+                    && call.owner.equals("org/bukkit/entity/Player")
+                    && call.name.equals("getUniqueId")) {
+                interfaceUuidCall = true;
+            }
+        }
+        require(interfaceUuidCall, "Player.getUniqueId must use INVOKEINTERFACE");
+        verifyMethodInstructionKinds(entries);
+
         System.out.println("VerifyQuestPatch: all checks passed (" + entries.size() + " JAR entries)");
+    }
+
+    private static void verifyMethodInstructionKinds(Map<String, byte[]> entries) {
+        for (Map.Entry<String, byte[]> entry : entries.entrySet()) {
+            if (!entry.getKey().endsWith(".class")) continue;
+            ClassNode node = node(entries, entry.getKey());
+            for (MethodNode method : node.methods) {
+                for (AbstractInsnNode insn : method.instructions) {
+                    if (!(insn instanceof MethodInsnNode call)) continue;
+                    int opcode = call.getOpcode();
+                    if (opcode == Opcodes.INVOKEINTERFACE) {
+                        require(call.itf, entry.getKey() + " " + method.name
+                                + ": INVOKEINTERFACE without interface flag at " + call.owner + "." + call.name);
+                    } else if (opcode == Opcodes.INVOKEVIRTUAL
+                            || opcode == Opcodes.INVOKESPECIAL
+                            || opcode == Opcodes.INVOKESTATIC) {
+                        require(!call.itf, entry.getKey() + " " + method.name
+                                + ": invoke opcode " + opcode + " has interface flag at "
+                                + call.owner + "." + call.name);
+                    }
+                }
+            }
+        }
     }
 
     private static String text(Map<String, byte[]> entries, String name) {
