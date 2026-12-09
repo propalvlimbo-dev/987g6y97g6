@@ -58,14 +58,14 @@ def emit(page_index):
    lines.extend(['    on_click:',f'      - {q(action)}'])
    if action.startswith('[player] '):lines.append('      - "[close]"')
  for key,mat,name,desc,*action in cards:
-  lore=['&8'+title,'']+['&7● '+x for x in desc]+(['','&8[&#F8BEFBЛКМ&8] &fОткрыть'] if action else [])
+  lore=['&8'+title,'']+['&7● '+x for x in desc]
   item(key,mat,'&7« &#F8BEFB'+name+' &7»',lore,action[0] if action else None)
  item('back','black_dye','&7« &#F8BEFBМеню помощи &7»',['&fВернуться к разделам &#F8BEFB/help'], '[open] elytrix:help')
  if page_index>0:item('previous','arrow','&7« &#F8BEFBПредыдущая страница &7»',['&fВернуться: &#F8BEFB'+P[page_index-1][0]],'[open] elytrix:help_basics'+('' if page_index==1 else '_'+str(page_index)))
  if page_index<3:item('next','arrow','&7« &#F8BEFBСледующая страница &7»',['&fДалее: &#F8BEFB'+P[page_index+1][0]],'[open] elytrix:help_basics_'+str(page_index+2))
  item('page','book','&#F8BEFBСтраница &f'+str(page_index+1)+' &7/ &f4',['&fРаздел: &#F8BEFB'+title,'&7Используй стрелки для перехода.'])
  item('purple','purple_stained_glass_pane','&r',[]);item('black','black_stained_glass_pane','&r',[])
- lines += ['animation:','  - tick: 0','    opcodes:','      - st: black 0,1,2,3,4,5,6,7,8,9,17,18,26,27,35,36,44','      - st: purple 37,38,39,40,41,42,43,46,47,48,50,51,52','      - st: back 45','      - st: page 49']
+ lines += ['animation:','  - tick: 0','    opcodes:','      - st: black 0,1,2,3,4,5,6,7,8,9,10,16,17,18,26','      - st: purple 27,35,36,37,44,46,47,48,50,51,52,53','      - st: back 45','      - st: page 49']
  if page_index>0:lines.append('      - st: previous 46')
  if page_index<3:lines.append('      - st: next 53')
  for card,slot in zip(cards,[11,13,15,20,22,24,30,32]):lines.append(f'      - st: {card[0]} {slot}')

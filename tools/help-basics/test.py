@@ -18,7 +18,13 @@ with ZipFile(sys.argv[1]) as z:
     # Border may be intentionally replaced by page navigation.
     if index in slots:assert key in ('previous','next') and slots[index]=='purple'
     slots[index]=key
+  black={0,1,2,3,4,5,6,7,8,9,10,16,17,18,26}
+  purple={27,35,36,37,44,47,48,50,51,52}
+  assert all(slots.get(i)=='black' for i in black)
+  assert all(slots.get(i)=='purple' for i in purple)
+  assert slots[46] in ('purple','previous') and slots[53] in ('purple','next')
   for item in m['items'].values():
+   assert all('ЛКМ&8] &fОткрыть' not in line for line in item.get('lore', []))
    for action in item.get('on_click',[]):
     if action.startswith('[open] '):assert action[7:] in (ids|other), action
   idx=['elytrix:help_basics','elytrix:help_basics_2','elytrix:help_basics_3','elytrix:help_basics_4'].index(m['id'])
