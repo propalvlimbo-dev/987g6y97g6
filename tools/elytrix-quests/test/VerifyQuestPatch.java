@@ -26,7 +26,7 @@ public final class VerifyQuestPatch {
         require(plugin.contains("name: ElytrixQuests"), "plugin name changed");
         require(plugin.contains("main: ru.rooyzee.elytrixquests.Main"), "main class changed");
         require(plugin.contains("api-version: '1.21.4'"), "api-version is not 1.21.4");
-        require(plugin.contains("version: '1.0.0-1.21.4-test1'"), "test version missing");
+        require(plugin.contains("version: '1.0.0-1.21.4-test2'"), "test version missing");
 
         String quests = text(entries, "quests.yml");
         require(quests.contains("elytrixitems give %player% shar1"), "uploaded shar1 reward missing");
@@ -36,8 +36,7 @@ public final class VerifyQuestPatch {
         require(!quests.contains("elytrixitem:ei give"), "old elytrixitem reward remains");
         require(!quests.contains("{Enchantments:"), "legacy enchantment NBT remains");
         require(!quests.contains("{Potion:"), "legacy potion NBT remains");
-        require(quests.contains("minecraft:enchantments={levels:"), "1.21.4 enchantment component missing");
-        require(quests.contains("minecraft:potion_contents={potion:"), "1.21.4 potion component missing");
+        require(quests.contains("minecraft:enchantments={"), "enchantment component missing");
         require(quests.contains("#- \"elytrixitems give %player% explosive_trap 6\""),
                 "uploaded disabled explosive-trap reward was changed");
 
@@ -88,6 +87,54 @@ public final class VerifyQuestPatch {
             require(countMethod(method, "java/lang/Math", "max") == 1,
                     name + " does not preserve stored unique-target progress");
         }
+
+
+        require(!quests.contains("{levels:"), "broken 1.21.5+ enchantments wrapper remains");
+        require(quests.contains("diamond_sword[minecraft:enchantments="), "L1Q2 sharpness sword missing");
+        require(quests.contains("evault give %player% rusty 2"), "rusty key rewards missing");
+        require(quests.contains("evault give %player% void 1"), "void key reward missing");
+        require(quests.contains("elytrixitems give %player% totem3 1"), "totem3 reward missing");
+        require(quests.contains("elytrixitems give %player% potion_voina 3"), "war potion reward missing");
+        require(quests.contains("elytrixitems give %player% miner_aura 1"), "miner aura reward missing");
+        require(quests.contains("creeper_spawn_egg 1"), "creeper egg reward missing");
+        require(quests.contains("Новогодние квесты"), "new year level missing");
+        require(quests.contains("type: KILL_PLAYER"), "plain kill-player quest missing");
+        for (String helper : List.of("AsyncChatBridge", "KitClaimBridge", "AuctionSellBridge", "OnlineCooldowns")) {
+            require(entries.containsKey("ru/rooyzee/elytrixquests/patch/" + helper + ".class"),
+                    helper + " class missing from JAR");
+        }
+
+        ClassNode manager2 = node(entries, "ru/rooyzee/elytrixquests/quest/QuestManager.class");
+        MethodNode kitClaim = method(manager2, "handleKitClaim");
+        require(countMethod(kitClaim, "ru/rooyzee/elytrixquests/patch/KitClaimBridge", "isClaimed") == 1,
+                "handleKitClaim does not verify PlayerKits2 claim");
+        require(countMethod(method(manager2, "getDonateKitsForPlayer"),
+                "ru/rooyzee/elytrixquests/patch/KitClaimBridge", "allKitNames") == 1,
+                "kit list is not sourced from PlayerKits2");
+        require(countMethod(method(manager2, "cache"),
+                "ru/rooyzee/elytrixquests/patch/OnlineCooldowns", "resume") == 1,
+                "cooldown resume hook missing");
+        require(countMethod(method(manager2, "claimReward"),
+                "ru/rooyzee/elytrixquests/patch/OnlineCooldowns", "applyLevelCooldown") == 1,
+                "15 minute level cooldown hook missing");
+        ClassNode quit = node(entries, "ru/rooyzee/elytrixquests/listener/PlayerQuitListener.class");
+        require(countMethod(method(quit, "onQuit"),
+                "ru/rooyzee/elytrixquests/patch/OnlineCooldowns", "freeze") == 1,
+                "cooldown freeze hook missing");
+        ClassNode tracking = node(entries, "ru/rooyzee/elytrixquests/listener/QuestTrackingListener.class");
+        require(countMethod(method(tracking, "onCommand"),
+                "ru/rooyzee/elytrixquests/patch/AuctionSellBridge", "check") == 1,
+                "BAuctionV2 sell bridge missing");
+        ClassNode levelsMenu = node(entries, "ru/rooyzee/elytrixquests/gui/LevelsMenu.class");
+        boolean newYearTexture = false;
+        for (MethodNode m : levelsMenu.methods) {
+            for (AbstractInsnNode insn : m.instructions) {
+                if (insn instanceof LdcInsnNode ldc && String.valueOf(ldc.cst).contains("ZTQ2YWI3MjYxZGEzMTdiMTVj")) {
+                    newYearTexture = true;
+                }
+            }
+        }
+        require(newYearTexture, "new year head texture missing");
 
         System.out.println("VerifyQuestPatch: all checks passed (" + entries.size() + " JAR entries)");
     }

@@ -13,7 +13,7 @@ JAVA=${JAVA:-/tmp/air-java/jdk4py/java-runtime/bin/java}
 ECJ=${ECJ:-/tmp/jdt/package/server/plugins/org.eclipse.jdt.core.compiler.batch_3.45.0.v20260224-0835.jar}
 ASM=${ASM:-/tmp/jdt/package/server/plugins/org.objectweb.asm_9.9.1.jar:/tmp/jdt/package/server/plugins/org.objectweb.asm.tree_9.9.1.jar}
 INPUT=${1:?usage: build.sh /path/to/ElytrixQuests-1.0.0-heads-fixed.jar}
-OUTPUT=${2:-"$ROOT/finalbuild/ElytrixQuests-1.21.4-TEST1.jar"}
+OUTPUT=${2:-"$ROOT/finalbuild/ElytrixQuests-1.21.4-TEST2.jar"}
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -22,7 +22,7 @@ mkdir -p "$tmp/helper" "$tmp/tools" "$ROOT/finalbuild"
 "$JAVA" -jar "$ECJ" -21 -proc:none -nowarn -encoding UTF-8 \
   -cp "$INPUT" -d "$tmp/helper" \
   $(find "$HERE/stubs" -name '*.java' | sort) \
-  "$HERE/src/ru/rooyzee/elytrixquests/patch/AsyncChatBridge.java"
+  $(find "$HERE/src" -name '*.java' | sort)
 
 "$JAVA" -jar "$ECJ" -21 -proc:none -nowarn -encoding UTF-8 \
   -cp "$ASM" -d "$tmp/tools" \
@@ -30,7 +30,7 @@ mkdir -p "$tmp/helper" "$tmp/tools" "$ROOT/finalbuild"
 
 "$JAVA" -cp "$tmp/tools:$ASM" Transform \
   "$INPUT" "$OUTPUT" "$HERE/resources" \
-  "$tmp/helper/ru/rooyzee/elytrixquests/patch/AsyncChatBridge.class"
+  "$tmp/helper"
 
 "$JAVA" -cp "$tmp/tools:$ASM" VerifyQuestPatch "$OUTPUT"
 echo "Built $OUTPUT"
