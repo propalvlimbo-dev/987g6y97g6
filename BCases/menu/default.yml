@@ -1,0 +1,320 @@
+id: bcases:default
+provider: bcases:case
+type: CHEST
+title: "&0                &#F8BEFBКейсы"
+
+items:
+  donate:
+    display_name: " &#F8BEFB&lКейс с донатом"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_donate%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите привилегию. У нас нет"
+      - " &#F8BEFB╠ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - " &#F8BEFB╠"
+      - " &#F8BEFB╠ &x&c&b&c&b&c&b* Из кейса выпадают привилегии"
+      - " &#F8BEFB╠   &x&c&b&c&b&c&bтолько навсегда."
+      - " &#F8BEFB╠ &x&c&b&c&b&c&b* После открытия сохраняется"
+      - " &#F8BEFB╚   &x&c&b&c&b&c&bваш самый лучший донат."
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: PRISMARINE_SHARD
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_donate% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]' 
+            - '[BREAK]' 
+          deny_commands:
+            - '[TAKE_KEY] donate' 
+            - '[PLAY] sphere donate'
+            - '[CLOSE]'   
+
+  donfree:
+    display_name: " &#F8BEFB&lКейс с бесплатным донатом"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_donfree%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите привилегию. У нас нет"
+      - " &#F8BEFB╠ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - " &#F8BEFB╠"
+      - " &#F8BEFB╠ &x&c&b&c&b&c&b* Из кейса выпадают привилегии"
+      - " &#F8BEFB╠   &x&c&b&c&b&c&bтолько навсегда."
+      - " &#F8BEFB╠ &x&c&b&c&b&c&b* После открытия сохраняется"
+      - " &#F8BEFB╚   &x&c&b&c&b&c&bваш самый лучший донат."
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: PRISMARINE_SHARD
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_donfree% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]' 
+            - '[BREAK]' 
+          deny_commands:
+            - '[TAKE_KEY] donfree' 
+            - '[PLAY] sphere donfree'
+            - '[CLOSE]'   
+            
+  money:
+    display_name: " &#F8BEFB&lКейс с монетами"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_money%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите определенное кол-во монет. У нас нет"
+      - " &#F8BEFB╚ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: GOLD_NUGGET
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_money% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]' 
+            - '[BREAK]' 
+          deny_commands:
+            - '[TAKE_KEY] money' 
+            - '[PLAY] sphere money'
+            - '[CLOSE]'     
+
+  coins:
+    display_name: " &#F8BEFB&lКейс с коинами"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_coins%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите коины. У нас нет"
+      - " &#F8BEFB╚ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: GOLD_INGOT
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_coins% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]' 
+            - '[BREAK]' 
+          deny_commands:
+            - '[TAKE_KEY] coins' 
+            - '[PLAY] sphere coins'
+            - '[CLOSE]'   
+            
+  donitems:
+    display_name: " &#F8BEFB&lКейс с донат предметами"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_donitems%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите донатный предмет. У нас нет"
+      - " &#F8BEFB╚ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: ENDER_CHEST
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_donitems% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]'
+            - '[BREAK]'
+          deny_commands:
+            - '[TAKE_KEY] donitems'
+            - '[PLAY] sphere donitems'
+            - '[CLOSE]'
+
+  kits:
+    display_name: " &#F8BEFB&lКейс с наборами"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_kits%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите набор (кит). У нас нет"
+      - " &#F8BEFB╚ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: SHULKER_BOX
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_kits% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]'
+            - '[BREAK]'
+          deny_commands:
+            - '[TAKE_KEY] kits'
+            - '[PLAY] sphere kits'
+            - '[CLOSE]'
+
+  titles:
+    display_name: " &#F8BEFB&lКейс с титулами"
+    lore:
+      - ""
+      - " &#F8BEFB• &fКоличество кейсов: &#F8BEFB%bcases_keys_count_of_type_titles%        "
+      - ""
+      - " &#F8BEFB╔&r &x&c&b&c&b&c&bОткрыв этот кейс, вы гарантированно"
+      - " &#F8BEFB╠&r &x&c&b&c&b&c&bполучите случайный титул. У нас нет"
+      - " &#F8BEFB╚ &x&c&b&c&b&c&bподкрутки, только честный рандом!"
+      - ""
+      - " &fКупить кейсов - &#F8BEFBelytrix.pw"
+    material: NETHERITE_INGOT
+    on_click:
+      requirements:
+        - check: '%bcases_keys_count_of_type_titles% < 1'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &fУ вас &#F8BEFBнет ключей &fдля кейса'
+            - '[MESSAGE] &fВы можете купить их здесь: &#F8BEFBelytrix.pw'
+            - '[CLOSE]'
+            - '[BREAK]'
+        - check: '{playing} == true'
+          commands:
+            - '[MESSAGE] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &cКто-то уже открывает этот кейс!'
+            - '[CLOSE]'
+            - '[BREAK]'
+          deny_commands:
+            - '[TAKE_KEY] titles'
+            - '[PLAY] sphere titles'
+            - '[CLOSE]'
+
+  filter:
+    display_name: "&8"
+    lore: 
+      - '&f'
+    material: MAGENTA_STAINED_GLASS_PANE  
+  filter1:
+    display_name: "&8"
+    lore: 
+      - '&f'
+    material: BLACK_STAINED_GLASS_PANE      
+    
+  filter3:
+    display_name: "&8▪&c Закрыть"
+    material: SPECTRAL_ARROW          
+    on_click:
+          commands:    
+            - '[CLOSE]'
+            - '[BREAK]'    
+
+animation:
+  - opcodes:
+      - st: filter 45
+  - opcodes:
+      - st: filter 46
+  - opcodes:
+      - st: filter 47
+  - opcodes:
+      - st: filter 48
+  - opcodes:
+      - st: filter 49
+  - opcodes:
+      - st: filter 50
+  - opcodes:
+      - st: filter 51
+  - opcodes:
+      - st: filter 52
+  - opcodes:
+      - st: filter 53    
+  - opcodes:
+      - st: filter 36 
+  - opcodes:
+      - st: filter 37
+  - opcodes:
+      - st: filter 43
+  - opcodes:
+      - st: filter 44      
+  - opcodes:
+      - st: filter 27
+  - opcodes:
+      - st: filter 35      
+  - opcodes:
+      - st: filter1 18
+  - opcodes:
+      - st: filter1 9
+  - opcodes:
+      - st: filter1 10
+  - opcodes:
+      - st: filter1 0
+  - opcodes:
+      - st: filter1 1
+  - opcodes:
+      - st: filter1 2
+  - opcodes:
+      - st: filter1 3
+  - opcodes:
+      - st: filter1 4
+  - opcodes:
+      - st: filter1 5
+  - opcodes:
+      - st: filter1 6
+  - opcodes:
+      - st: filter1 7
+  - opcodes:
+      - st: filter1 8
+  - opcodes:
+      - st: filter1 16
+  - opcodes:
+      - st: filter1 17
+  - opcodes:
+      - st: filter1 26      
+  - opcodes:
+      - st: donate 21    
+  - opcodes:
+      - st: donfree 23          
+  - opcodes:
+      - st: money 30      
+  - opcodes:
+      - st: coins 32        
+  - opcodes:
+      - st: donitems 29
+  - opcodes:
+      - st: kits 33
+  - opcodes:
+      - st: titles 22

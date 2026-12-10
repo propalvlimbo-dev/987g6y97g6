@@ -1,0 +1,46 @@
+blocks:
+- world: spawn
+  pos:
+    x: 47
+    y: 53
+    z: 6
+  on_click_menu: bcases:default
+  hologram:
+    offsets:
+      x: 0.5
+      y: 1.5
+      z: 0.5      
+    lines:
+    - '&#F8BEFB&lКейсы'
+    - '&7● &fНажмите, чтобы открыть &7●'
+  block: minecraft:barrel[facing=up,open=false]
+- world: spawn
+  pos:
+    x: 48
+    y: 53
+    z: 0
+  on_click_menu: bcases:default
+  hologram:
+    offsets:
+      x: 0.5
+      y: 1.5
+      z: 0.5
+    lines:
+    - '&#F8BEFB&lКейсы'
+    - '&7● &fНажмите, чтобы открыть &7●'
+  block: minecraft:barrel[facing=up,open=false]
+- world: spawn
+  pos:
+    x: 47
+    y: 53
+    z: -6
+  on_click_menu: bcases:default
+  hologram:
+    offsets:
+      x: 0.5
+      y: 1.5
+      z: 0.5
+    lines:
+    - '&#F8BEFB&lКейсы'
+    - '&7● &fНажмите, чтобы открыть &7●'
+  block: minecraft:barrel[facing=up,open=false]
