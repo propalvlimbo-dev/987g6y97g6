@@ -1,0 +1,112 @@
+hot-reload: false # автоматически перезагружать конфиги при изменениях
+
+# Здесь можете назначить команды для открытия меню
+open_commands:
+  help:
+    menu: elytrix:help
+    aliases:
+      - помощь
+      - гайд
+  menu:
+    menu: elytrix:menu
+  duels:
+    menu: elytrix:duel
+    aliases:
+      - duels
+      - дуэли
+  duel_help_menu:
+    menu: elytrix:duel_help
+    aliases:
+      - duelshelp
+      - дуэлипомощь
+  rtp:
+    menu: elytrix:rtp
+    aliases:
+      - rtps
+      - ртп
+  sub:
+    menu: elytrix:sub
+    aliases:
+      - подписка
+  donate:
+    menu: elytrix:don
+    aliases:
+      - donat
+      - don
+      - d
+      - донат
+  shop:
+    menu: elytrix:shop_select
+    aliases:
+      - магазин
+  moneyshop:
+    menu: elytrix:moneyshop
+    aliases:
+      - магазинмонет
+  # arrows:
+  #   menu: elytrix:arrows
+  customize:
+    menu: elytrix:customizemenu
+    aliases:
+      - custom
+      - title
+      - titles
+      - titul
+      - титулы
+      - титул
+      - кастомизация
+      - ешеду
+      - ешедуы
+      - сгыещьшяу
+  # talisman_event:
+  #   menu: elytrix:talisman_event
+  #   aliases:
+  #     - event_talisman
+  #     - talisman_menu
+  # merchant_event:
+  #   menu: elytrix:merchant_event
+  #   aliases:
+  #     - event_merchant
+  #     - merchant_menu
+  # airdrop_event:
+  #   menu: elytrix:airdrop_event
+  #   aliases:
+  #     - event_airdrop
+  #     - airdrops_menu
+  events:
+    menu: elytrix:events
+    aliases:
+      - ивенты
+      - event
+      - таймеры
+  # help_events:
+  #   menu: elytrix:help_events
+  #   permission: deluxemenus.admin
+  # elytrix_frun_legacy:
+  #   menu: elytrix:zelevarki_fr_legacy
+  # elytrix_wheel:
+  #   menu: elytrix:cases_wheel
+  #   aliases:
+  #     - wheel
+  #     # - case   ← убрано: /case вёл на рулетку и перебивал /bcases give
+
+# все виды аргуметов
+tab-completer:
+  PLAYER:
+    type: player # ник игрока
+  INT:
+    type: int # число
+  BOOL:
+    type: bool # true/false
+  CHOICE:
+    type: choice # список на выбор
+    items: # при вводе команды будет выведен этот список
+      - 'hub'
+      - 'shop'
+      - 'что-то'
+  DOUBLE:
+    type: double # число с плавающей точкой
+  LONG:
+    type: long # большое число
+  STRING:
+    type: string # любая строка
