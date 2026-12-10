@@ -458,43 +458,43 @@ prizes:
       display_name: '&x&F&2&F&F&1&2с&x&F&6&E&3&1&2п&x&F&B&C&8&1&2о&x&F&F&A&C&1&2р&x&F&B&C&8&1&2т&x&F&6&E&3&1&2и&x&F&2&F&F&1&2к'
 
   donitems:
-    - chance: 12.0
+    - chance: 10.0
       enchanted: false
       material: FIRE_CHARGE
       give_commands:
-        - '[console] eitems give %player_name% explosive_trap 2'
+        - '[console] eitems give %player_name% explosive_trap 4'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBВзрывная ловушка ×2'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBВзрывная ловушка ×4'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBВзрывная ловушка ×2'
-    - chance: 12.0
+      display_name: '&#F8BEFBВзрывная ловушка ×4'
+    - chance: 10.0
       enchanted: false
       material: ENDER_EYE
       give_commands:
-        - '[console] eitems give %player_name% anti_pearl 2'
+        - '[console] eitems give %player_name% anti_pearl 4'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBАнти-Пёрл ×2'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBАнти-Пёрл ×4'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBАнти-Пёрл ×2'
-    - chance: 10.0
+      display_name: '&#F8BEFBАнти-Пёрл ×4'
+    - chance: 9.0
       enchanted: false
       material: POTION
       give_commands:
-        - '[console] eitems give %player_name% potion_voina 2'
+        - '[console] eitems give %player_name% potion_voina 3'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Войны ×2'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Войны ×3'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBЗелье Войны ×2'
-    - chance: 10.0
+      display_name: '&#F8BEFBЗелье Войны ×3'
+    - chance: 8.0
       enchanted: false
       material: TIPPED_ARROW
       give_commands:
@@ -506,19 +506,31 @@ prizes:
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
       display_name: '&#F8BEFBСтрела негатива ×8'
-    - chance: 8.0
+    - chance: 7.0
       enchanted: false
-      material: EXPERIENCE_BOTTLE
+      material: POTION
       give_commands:
-        - '[console] eitems give %player_name% experience_pot 3'
+        - '[console] eitems give %player_name% potion_healt 2'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBГоршочек с опытом ×3'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Оздоровления ×2'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBГоршочек с опытом ×3'
-    - chance: 8.0
+      display_name: '&#F8BEFBЗелье Оздоровления ×2'
+    - chance: 7.0
+      enchanted: false
+      material: POTION
+      give_commands:
+        - '[console] eitems give %player_name% potion_lightness 2'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Лёгкости ×2'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBЗелье Лёгкости ×2'
+    - chance: 7.0
       enchanted: false
       material: FIREWORK_ROCKET
       give_commands:
@@ -530,9 +542,9 @@ prizes:
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
       display_name: '&#F8BEFBБесконечный фейерверк'
-    - chance: 8.0
+    - chance: 7.0
       enchanted: false
-      material: SNOWBALL
+      material: PLAYER_HEAD
       give_commands:
         - '[console] eitems give %player_name% shar1 1'
         - '[broadcast] '
@@ -544,7 +556,79 @@ prizes:
       display_name: '&#F8BEFBШар Новичка'
     - chance: 6.0
       enchanted: false
-      material: GOLDEN_PICKAXE
+      material: POTION
+      give_commands:
+        - '[console] eitems give %player_name% potion_sportsmena 2'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Спортсмена ×2'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBЗелье Спортсмена ×2'
+    - chance: 6.0
+      enchanted: false
+      material: POTION
+      give_commands:
+        - '[console] eitems give %player_name% potion_disappearances 2'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Исчезновения ×2'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBЗелье Исчезновения ×2'
+    - chance: 6.0
+      enchanted: false
+      material: FURNACE
+      give_commands:
+        - '[console] eitems give %player_name% twoFurnace 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBБыстрая печка'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBБыстрая печка'
+    - chance: 6.0
+      enchanted: false
+      material: BREWING_STAND
+      give_commands:
+        - '[console] eitems give %player_name% onebrew 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBБыстрая зельеварка'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBБыстрая зельеварка'
+    - chance: 5.0
+      enchanted: false
+      material: FURNACE
+      give_commands:
+        - '[console] eitems give %player_name% threeFurnace 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBПечка дюпера'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBПечка дюпера'
+    - chance: 5.0
+      enchanted: false
+      material: BREWING_STAND
+      give_commands:
+        - '[console] eitems give %player_name% twobrew 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBСкоростная зельеварка'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBСкоростная зельеварка'
+    - chance: 5.0
+      enchanted: false
+      material: YELLOW_DYE
       give_commands:
         - '[console] eitems give %player_name% miner_aura 1'
         - '[broadcast] '
@@ -554,18 +638,6 @@ prizes:
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
       display_name: '&#F8BEFBАура шахтёра'
-    - chance: 6.0
-      enchanted: false
-      material: COMPASS
-      give_commands:
-        - '[console] eitems give %player_name% truth_compass 1'
-        - '[broadcast] '
-        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
-        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBКомпас Правды'
-        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
-        - '[broadcast] '
-      display_name: '&#F8BEFBКомпас Правды'
     - chance: 5.0
       enchanted: false
       material: TOTEM_OF_UNDYING
@@ -580,7 +652,7 @@ prizes:
       display_name: '&#F8BEFBТотем богатыря'
     - chance: 5.0
       enchanted: false
-      material: SNOWBALL
+      material: PLAYER_HEAD
       give_commands:
         - '[console] eitems give %player_name% shar2 1'
         - '[broadcast] '
@@ -592,7 +664,31 @@ prizes:
       display_name: '&#F8BEFBШар Змеи'
     - chance: 4.0
       enchanted: false
-      material: AMETHYST_SHARD
+      material: FURNACE
+      give_commands:
+        - '[console] eitems give %player_name% fourFurnace 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBПечка экономиста'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBПечка экономиста'
+    - chance: 4.0
+      enchanted: false
+      material: POTION
+      give_commands:
+        - '[console] eitems give %player_name% potion_salvation 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBЗелье Спасения'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBЗелье Спасения'
+    - chance: 4.0
+      enchanted: false
+      material: BLACK_DYE
       give_commands:
         - '[console] eitems give %player_name% crystal_protection_aura 1'
         - '[broadcast] '
@@ -604,7 +700,7 @@ prizes:
       display_name: '&#F8BEFBАура защиты от кристалла'
     - chance: 4.0
       enchanted: false
-      material: FEATHER
+      material: LIGHT_GRAY_DYE
       give_commands:
         - '[console] eitems give %player_name% fall_protection_aura 1'
         - '[broadcast] '
@@ -614,9 +710,45 @@ prizes:
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
       display_name: '&#F8BEFBАура защиты от падения'
+    - chance: 4.0
+      enchanted: false
+      material: ENCHANTED_BOOK
+      give_commands:
+        - '[console] eitems give %player_name% enchant_byr 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBКнига зачарования «Бур»'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBКнига зачарования «Бур»'
+    - chance: 3.5
+      enchanted: false
+      material: ENCHANTED_BOOK
+      give_commands:
+        - '[console] eitems give %player_name% enchant_explosive_arrow 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBКнига зачарования «Взрывная стрела»'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBКнига зачарования «Взрывная стрела»'
+    - chance: 3.5
+      enchanted: false
+      material: ENCHANTED_BOOK
+      give_commands:
+        - '[console] eitems give %player_name% enchant_sun_shackles 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBКнига зачарования «Солнечные оковы»'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBКнига зачарования «Солнечные оковы»'
     - chance: 3.0
       enchanted: true
-      material: SNOWBALL
+      material: PLAYER_HEAD
       give_commands:
         - '[console] eitems give %player_name% shar3 1'
         - '[broadcast] '
@@ -638,6 +770,30 @@ prizes:
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
       display_name: '&#F8BEFBМеч Сбора'
+    - chance: 2.5
+      enchanted: false
+      material: NETHERITE_SWORD
+      give_commands:
+        - '[console] eitems give %player_name% shalker5 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBМеч шалкера'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBМеч шалкера'
+    - chance: 2.5
+      enchanted: false
+      material: NETHERITE_PICKAXE
+      give_commands:
+        - '[console] eitems give %player_name% shalker6 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBКирка шалкера'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBКирка шалкера'
     - chance: 2.0
       enchanted: false
       material: TRIDENT
@@ -664,6 +820,18 @@ prizes:
       display_name: '&#F8BEFBКирка Раскола'
     - chance: 2.0
       enchanted: false
+      material: NETHERITE_SWORD
+      give_commands:
+        - '[console] eitems give %player_name% farmila 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBМеч фармила'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBМеч фармила'
+    - chance: 2.0
+      enchanted: false
       material: ELYTRA
       give_commands:
         - '[console] eitems give %player_name% elytra1 1'
@@ -675,8 +843,20 @@ prizes:
         - '[broadcast] '
       display_name: '&#F8BEFBЭлитры Богатыря'
     - chance: 1.5
+      enchanted: false
+      material: MACE
+      give_commands:
+        - '[console] eitems give %player_name% bulava 1'
+        - '[broadcast] '
+        - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
+        - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBБулава Титана'
+        - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBДонат предметы &8| &#F8BEFBelytrix.pw'
+        - '[broadcast] '
+      display_name: '&#F8BEFBБулава Титана'
+    - chance: 1.5
       enchanted: true
-      material: SNOWBALL
+      material: PLAYER_HEAD
       give_commands:
         - '[console] eitems give %player_name% shar4 1'
         - '[broadcast] '
@@ -688,7 +868,7 @@ prizes:
       display_name: '&#F8BEFBШар Шалкера'
     - chance: 1.0
       enchanted: true
-      material: HEART_OF_THE_SEA
+      material: PLAYER_HEAD
       give_commands:
         - '[console] eitems give %player_name% donshar 1'
         - '[broadcast] '
@@ -704,59 +884,59 @@ prizes:
       enchanted: false
       material: LIME_SHULKER_BOX
       give_commands:
-        - '[console] kit give %player_name% wither'
+        - '[console] kit give wither %player_name%'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор «Wither»'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор &#96FF91&lᴡ&#A0FF9D&lɪ&#AAFFA8&lᴛ&#B3FFB4&lʜ&#BDFFBF&lᴇ&#C7FFCB&lʀ'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBС наборами &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBНабор «Wither»'
+      display_name: '&#F8BEFBНабор &#96FF91&lᴡ&#A0FF9D&lɪ&#AAFFA8&lᴛ&#B3FFB4&lʜ&#BDFFBF&lᴇ&#C7FFCB&lʀ'
     - chance: 25.0
       enchanted: false
       material: RED_SHULKER_BOX
       give_commands:
-        - '[console] kit give %player_name% immortal'
+        - '[console] kit give immortal %player_name%'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор «Immortal»'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор &#FF3030&lɪ&#FF3A3A&lᴍ&#FF4444&lᴍ&#FF4E4E&lᴏ&#FF5757&lʀ&#FF6161&lᴛ&#FF6B6B&lᴀ&#FF7575&lʟ'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBС наборами &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBНабор «Immortal»'
+      display_name: '&#F8BEFBНабор &#FF3030&lɪ&#FF3A3A&lᴍ&#FF4444&lᴍ&#FF4E4E&lᴏ&#FF5757&lʀ&#FF6161&lᴛ&#FF6B6B&lᴀ&#FF7575&lʟ'
     - chance: 20.0
       enchanted: false
       material: PURPLE_SHULKER_BOX
       give_commands:
-        - '[console] kit give %player_name% dragon'
+        - '[console] kit give dragon %player_name%'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор «Dragon»'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор &#FF7AFE&lᴅ&#FF81FB&lʀ&#FF88F7&lᴀ&#FF90F4&lɢ&#FF97F0&lᴏ&#FF9EED&lɴ'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBС наборами &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBНабор «Dragon»'
+      display_name: '&#F8BEFBНабор &#FF7AFE&lᴅ&#FF81FB&lʀ&#FF88F7&lᴀ&#FF90F4&lɢ&#FF97F0&lᴏ&#FF9EED&lɴ'
     - chance: 15.0
       enchanted: false
       material: MAGENTA_SHULKER_BOX
       give_commands:
-        - '[console] kit give %player_name% elder'
+        - '[console] kit give elder %player_name%'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор «Elder»'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор &#AC72FF&lᴇ&#AF74FF&lʟ&#B376FF&lᴅ&#B678FF&lᴇ&#B97AFF&lʀ'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBС наборами &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBНабор «Elder»'
+      display_name: '&#F8BEFBНабор &#AC72FF&lᴇ&#AF74FF&lʟ&#B376FF&lᴅ&#B678FF&lᴇ&#B97AFF&lʀ'
     - chance: 10.0
       enchanted: false
       material: YELLOW_SHULKER_BOX
       give_commands:
-        - '[console] kit give %player_name% plus'
+        - '[console] kit give plus %player_name%'
         - '[broadcast] '
         - '[broadcast] &f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBВыигрыш'
         - '[broadcast] &#F8BEFB&l┃ &fИгрок: &#F8BEFB%player_name%'
-        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор «Plus»'
+        - '[broadcast] &#F8BEFB&l┃ &fНаграда: &#F8BEFBНабор &#FFC94D&lᴘ&#FFCF5C&lʟ&#FFD56B&lᴜ&#FFDB7A&lꜱ'
         - '[broadcast] &#F8BEFB&l┃ &fКейс: &#F8BEFBС наборами &8| &#F8BEFBelytrix.pw'
         - '[broadcast] '
-      display_name: '&#F8BEFBНабор «Plus»'
+      display_name: '&#F8BEFBНабор &#FFC94D&lᴘ&#FFCF5C&lʟ&#FFD56B&lᴜ&#FFDB7A&lꜱ'
