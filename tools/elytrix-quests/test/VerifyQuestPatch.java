@@ -26,7 +26,7 @@ public final class VerifyQuestPatch {
         require(plugin.contains("name: ElytrixQuests"), "plugin name changed");
         require(plugin.contains("main: ru.rooyzee.elytrixquests.Main"), "main class changed");
         require(plugin.contains("api-version: '1.21.4'"), "api-version is not 1.21.4");
-        require(plugin.contains("version: '1.0.0-1.21.4-test4'"), "test version missing");
+        require(plugin.contains("version: '1.0.0-1.21.4-test5'"), "test version missing");
 
         String quests = text(entries, "quests.yml");
         require(quests.contains("elytrixitems give %player% shar1"), "uploaded shar1 reward missing");

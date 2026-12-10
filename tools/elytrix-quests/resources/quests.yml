@@ -369,15 +369,17 @@ levels:
           - "&#F8BEFB&l┃ &fОдин игрок засчитывается только один раз"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &f5 000 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f10"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f75"
+          - "&#F8BEFB&l┃ &fРжавые ключи &7×2"
+          - "&#F8BEFB&l┃ &fКлюч знаний &7×1"
         icon: SNOWBALL
         type: COMMAND_TRIGGER
         trigger: "ny-internal-snowball"
         amount: 10
         rewards:
-          - "eco give %player% 5000"
-          - "p give %player% 10"
+          - "p give %player% 75"
+          - "evault give %player% rusty 2"
+          - "evault give %player% knowledge 1"
       2:
         name: "Поздравления"
         lore:
@@ -386,15 +388,17 @@ levels:
           - "&#F8BEFB&l┃ &fРегистр букв не важен, игрок должен быть онлайн"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &f7 500 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &fРжавый ключ &7×1"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f50"
+          - "&#F8BEFB&l┃ &7« &#F8BEFBШар Новичка &7» &fx1"
+          - "&#F8BEFB&l┃ &fАлмазный меч &7(Острота V)"
         icon: PAPER
         type: COMMAND_TRIGGER
         trigger: "ny-internal-greeting"
         amount: 5
         rewards:
-          - "eco give %player% 7500"
-          - "evault give %player% rusty 1"
+          - "p give %player% 50"
+          - "elytrixitems give %player% shar1"
+          - "minecraft:give %player% diamond_sword[minecraft:enchantments={\"minecraft:sharpness\":5}] 1"
       3:
         name: "Молодая ель"
         lore:
@@ -402,15 +406,15 @@ levels:
           - "&#F8BEFB&l┃ &fПредмет: &#F8BEFB Spruce Sapling"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f20"
-          - "&#F8BEFB&l┃ &f10 000 &#F8BEFBМонет"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f50"
+          - "&#F8BEFB&l┃ &fКоролевский ключ &7×1"
         icon: SPRUCE_SAPLING
         type: PLACE_BLOCK
         material: SPRUCE_SAPLING
         amount: 5
         rewards:
-          - "p give %player% 20"
-          - "eco give %player% 10000"
+          - "p give %player% 50"
+          - "evault give %player% royal 1"
       4:
         name: "Праздничный салют"
         lore:
@@ -418,15 +422,15 @@ levels:
           - "&#F8BEFB&l┃ &fМир: &#F8BEFBspawn"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &f15 000 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &fРжавый ключ &7×1"
+          - "&#F8BEFB&l┃ &f10 000 &#F8BEFBМонет"
+          - "&#F8BEFB&l┃ &fЭлитры &7×1"
         icon: FIREWORK_ROCKET
         type: COMMAND_TRIGGER
         trigger: "ny-internal-firework"
         amount: 32
         rewards:
-          - "eco give %player% 15000"
-          - "evault give %player% rusty 1"
+          - "eco give %player% 10000"
+          - "minecraft:give %player% elytra 1"
       5:
         name: "Праздничный подарок"
         lore:
@@ -435,14 +439,16 @@ levels:
           - "&#F8BEFB&l┃ &fОдин игрок засчитывается только один раз"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &f25 000 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &fРжавые ключи &7×2"
-          - "&#F8BEFB&l┃ &fПустотный ключ &7×1"
+          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f50"
+          - "&#F8BEFB&l┃ &f10 000 &#F8BEFBМонет"
+          - "&#F8BEFB&l┃ &7« &#F8BEFBАура шахтёра &7» &fx1"
+          - "&#F8BEFB&l┃ &fКоролевский ключ &7×1"
         icon: CHEST
         type: COMMAND_TRIGGER
         trigger: "ny-internal-gift"
         amount: 5
         rewards:
-          - "eco give %player% 25000"
-          - "evault give %player% rusty 2"
-          - "evault give %player% void 1"
+          - "p give %player% 50"
+          - "eco give %player% 10000"
+          - "elytrixitems give %player% miner_aura 1"
+          - "evault give %player% royal 1"

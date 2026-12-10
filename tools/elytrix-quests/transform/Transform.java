@@ -126,7 +126,7 @@ public final class Transform {
             throw new IllegalStateException("Unexpected plugin.yml");
         }
         text = text.replace("api-version: '1.16'", "api-version: '1.21.4'");
-        text = text.replace("version: '1.0.0'", "version: '1.0.0-1.21.4-test4'");
+        text = text.replace("version: '1.0.0'", "version: '1.0.0-1.21.4-test5'");
         return text.getBytes(StandardCharsets.UTF_8);
     }
 
