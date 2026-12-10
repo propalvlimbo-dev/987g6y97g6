@@ -9,11 +9,11 @@ set -euo pipefail
 # Usage: tools/elytrix-quests/build.sh /path/to/ElytrixQuests-1.0.0-heads-fixed.jar
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 HERE="$ROOT/tools/elytrix-quests"
-JAVA=${JAVA:-/tmp/air-java/jdk4py/java-runtime/bin/java}
-ECJ=${ECJ:-/tmp/jdt/package/server/plugins/org.eclipse.jdt.core.compiler.batch_3.45.0.v20260224-0835.jar}
-ASM=${ASM:-/tmp/jdt/package/server/plugins/org.objectweb.asm_9.9.1.jar:/tmp/jdt/package/server/plugins/org.objectweb.asm.tree_9.9.1.jar}
+JAVA=${JAVA:-/tmp/pylibs/jdk4py/java-runtime/bin/java}
+ECJ=${ECJ:-/tmp/jdt/node_modules/@vscjava/java-language-server/server/plugins/org.eclipse.jdt.core.compiler.batch_3.45.0.v20260224-0835.jar}
+ASM=${ASM:-/tmp/jdt/node_modules/@vscjava/java-language-server/server/plugins/org.objectweb.asm_9.9.1.jar:/tmp/jdt/node_modules/@vscjava/java-language-server/server/plugins/org.objectweb.asm.tree_9.9.1.jar}
 INPUT=${1:?usage: build.sh /path/to/ElytrixQuests-1.0.0-heads-fixed.jar}
-OUTPUT=${2:-"$ROOT/finalbuild/ElytrixQuests-1.21.4-TEST3.jar"}
+OUTPUT=${2:-"$ROOT/finalbuild/ElytrixQuests-1.21.4-TEST4.jar"}
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

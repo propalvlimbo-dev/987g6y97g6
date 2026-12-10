@@ -20,6 +20,8 @@ public final class Transform {
     private static boolean cooldownFreezePatched;
     private static boolean cooldownResumePatched;
     private static boolean levelCooldownPatched;
+    private static boolean newYearUnlockPatched;
+    private static boolean newYearHandlersAdded;
     private static int textureFixes;
 
     private static final String OLD_LEVEL4_TEXTURE = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRhNWRiOGVhNzk3N2M3Zjk2YTY4ZGZlMWZhNDliNjZlYWZiZWNkMzgxMWE2YjZkM2QxNzdkZGE1Zjk0MjMxMyJ9fX0=";
@@ -42,8 +44,8 @@ public final class Transform {
                 }
             }
         }
-        if (helpers.size() != 4) {
-            throw new IllegalStateException("Expected 4 patch helper classes, found " + helpers.keySet());
+        if (helpers.size() != 5) {
+            throw new IllegalStateException("Expected 5 patch helper classes, found " + helpers.keySet());
         }
         byte[] quests = Files.readAllBytes(resources.resolve("quests.yml"));
         byte[] config = Files.readAllBytes(resources.resolve("config.yml"));
@@ -98,6 +100,10 @@ public final class Transform {
                     + ", freeze=" + cooldownFreezePatched + ", resume=" + cooldownResumePatched
                     + ", levelCooldown=" + levelCooldownPatched + ", texture=" + textureFixes);
         }
+        if (!newYearUnlockPatched || !newYearHandlersAdded) {
+            throw new IllegalStateException("TEST4 New Year patch missing: unlock=" + newYearUnlockPatched
+                    + ", handlers=" + newYearHandlersAdded);
+        }
         System.out.println("ElytrixQuests 1.21.4 patch applied: enchantment=" + enchantmentFixes
                 + ", orderedSaves=" + orderedSaveCalls + ", eventAnnotations=" + annotationFixes
                 + ", uniqueProgress=" + uniqueProgressFixes + ", helpers=" + helpers.size());
@@ -120,7 +126,7 @@ public final class Transform {
             throw new IllegalStateException("Unexpected plugin.yml");
         }
         text = text.replace("api-version: '1.16'", "api-version: '1.21.4'");
-        text = text.replace("version: '1.0.0'", "version: '1.0.0-1.21.4-test3'");
+        text = text.replace("version: '1.0.0'", "version: '1.0.0-1.21.4-test4'");
         return text.getBytes(StandardCharsets.UTF_8);
     }
 
@@ -177,6 +183,14 @@ public final class Transform {
                 insert.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
                         "ru/rooyzee/elytrixquests/patch/AuctionSellBridge", "check",
                         "(Lru/rooyzee/elytrixquests/Main;Lorg/bukkit/event/player/PlayerCommandPreprocessEvent;)V", false));
+                insert.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                insert.add(new FieldInsnNode(Opcodes.GETFIELD,
+                        "ru/rooyzee/elytrixquests/listener/QuestTrackingListener", "plugin",
+                        "Lru/rooyzee/elytrixquests/Main;"));
+                insert.add(new VarInsnNode(Opcodes.ALOAD, 1));
+                insert.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        "ru/rooyzee/elytrixquests/patch/NewYearBridge", "checkCommand",
+                        "(Lru/rooyzee/elytrixquests/Main;Lorg/bukkit/event/player/PlayerCommandPreprocessEvent;)V", false));
                 method.instructions.insert(insert);
                 auctionBridged = true;
             }
@@ -202,13 +216,58 @@ public final class Transform {
                 list.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
                         "ru/rooyzee/elytrixquests/patch/AsyncChatBridge", "handle",
                         "(Lru/rooyzee/elytrixquests/Main;Lorg/bukkit/entity/Player;)V", false));
+                list.add(new VarInsnNode(Opcodes.ALOAD, 0));
+                list.add(new FieldInsnNode(Opcodes.GETFIELD,
+                        "ru/rooyzee/elytrixquests/listener/QuestTrackingListener", "plugin",
+                        "Lru/rooyzee/elytrixquests/Main;"));
+                list.add(new VarInsnNode(Opcodes.ALOAD, 1));
+                list.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
+                        "org/bukkit/event/player/AsyncPlayerChatEvent", "getPlayer",
+                        "()Lorg/bukkit/entity/Player;", false));
+                list.add(new VarInsnNode(Opcodes.ALOAD, 1));
+                list.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
+                        "org/bukkit/event/player/AsyncPlayerChatEvent", "getMessage",
+                        "()Ljava/lang/String;", false));
+                list.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        "ru/rooyzee/elytrixquests/patch/NewYearBridge", "handleChat",
+                        "(Lru/rooyzee/elytrixquests/Main;Lorg/bukkit/entity/Player;Ljava/lang/String;)V", false));
                 list.add(new InsnNode(Opcodes.RETURN));
                 method.tryCatchBlocks.clear();
                 if (method.localVariables != null) method.localVariables.clear();
                 chatBridged = true;
             }
         }
+        addNewYearHandlers(node);
         return write(node, data);
+    }
+
+    private static void addNewYearHandlers(ClassNode node) {
+        node.methods.add(newYearHandler("onSnowballHit",
+                "org/bukkit/event/entity/ProjectileHitEvent", "onSnowballHit"));
+        node.methods.add(newYearHandler("onFireworkLaunch",
+                "org/bukkit/event/entity/ProjectileLaunchEvent", "onFireworkLaunch"));
+        newYearHandlersAdded = true;
+    }
+
+    private static MethodNode newYearHandler(String name, String eventClass, String bridgeMethod) {
+        MethodNode method = new MethodNode(Opcodes.ACC_PUBLIC, name,
+                "(L" + eventClass + ";)V", null, null);
+        AnnotationNode annotation = new AnnotationNode("Lorg/bukkit/event/EventHandler;");
+        annotation.values = new ArrayList<>(List.of(
+                "priority", new String[]{"Lorg/bukkit/event/EventPriority;", "MONITOR"},
+                "ignoreCancelled", Boolean.TRUE));
+        method.visibleAnnotations = new ArrayList<>(List.of(annotation));
+        InsnList list = method.instructions;
+        list.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        list.add(new FieldInsnNode(Opcodes.GETFIELD,
+                "ru/rooyzee/elytrixquests/listener/QuestTrackingListener", "plugin",
+                "Lru/rooyzee/elytrixquests/Main;"));
+        list.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        list.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                "ru/rooyzee/elytrixquests/patch/NewYearBridge", bridgeMethod,
+                "(Lru/rooyzee/elytrixquests/Main;L" + eventClass + ";)V", false));
+        list.add(new InsnNode(Opcodes.RETURN));
+        return method;
     }
 
     private static void patchEventHandler(MethodNode method) {
@@ -353,6 +412,23 @@ public final class Transform {
     private static byte[] patchQuestManager(byte[] data) {
         ClassNode node = read(data);
         for (MethodNode method : node.methods) {
+            if (method.name.equals("isLevelUnlocked")) {
+                // The New Year level (4) is a seasonal event: open for everyone
+                // from the start, independent of levels 1-2 progress/cooldowns.
+                LabelNode normal = new LabelNode();
+                InsnList guard = new InsnList();
+                guard.add(new VarInsnNode(Opcodes.ILOAD, 2));
+                guard.add(new IntInsnNode(Opcodes.BIPUSH, 4));
+                guard.add(new JumpInsnNode(Opcodes.IF_ICMPNE, normal));
+                guard.add(new InsnNode(Opcodes.ICONST_1));
+                guard.add(new InsnNode(Opcodes.IRETURN));
+                // Jump target: locals unchanged, operand stack empty.
+                guard.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+                guard.add(normal);
+                method.instructions.insert(guard);
+                newYearUnlockPatched = true;
+                continue;
+            }
             if (method.name.equals("handleKitClaim")) {
                 replaceKitClaim(method);
                 continue;

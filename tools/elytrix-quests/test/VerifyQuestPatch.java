@@ -26,7 +26,7 @@ public final class VerifyQuestPatch {
         require(plugin.contains("name: ElytrixQuests"), "plugin name changed");
         require(plugin.contains("main: ru.rooyzee.elytrixquests.Main"), "main class changed");
         require(plugin.contains("api-version: '1.21.4'"), "api-version is not 1.21.4");
-        require(plugin.contains("version: '1.0.0-1.21.4-test3'"), "test version missing");
+        require(plugin.contains("version: '1.0.0-1.21.4-test4'"), "test version missing");
 
         String quests = text(entries, "quests.yml");
         require(quests.contains("elytrixitems give %player% shar1"), "uploaded shar1 reward missing");
@@ -99,7 +99,7 @@ public final class VerifyQuestPatch {
         require(quests.contains("creeper_spawn_egg 1"), "creeper egg reward missing");
         require(quests.contains("Новогодние квесты"), "new year level missing");
         require(quests.contains("type: KILL_PLAYER"), "plain kill-player quest missing");
-        for (String helper : List.of("AsyncChatBridge", "KitClaimBridge", "AuctionSellBridge", "OnlineCooldowns")) {
+        for (String helper : List.of("AsyncChatBridge", "KitClaimBridge", "AuctionSellBridge", "OnlineCooldowns", "NewYearBridge")) {
             require(entries.containsKey("ru/rooyzee/elytrixquests/patch/" + helper + ".class"),
                     helper + " class missing from JAR");
         }
@@ -149,6 +149,32 @@ public final class VerifyQuestPatch {
         require(interfaceUuidCall, "Player.getUniqueId must use INVOKEINTERFACE");
         verifyMethodInstructionKinds(entries);
 
+
+        ClassNode tracking2 = node(entries, "ru/rooyzee/elytrixquests/listener/QuestTrackingListener.class");
+        require(countMethod(method(tracking2, "onSnowballHit"),
+                "ru/rooyzee/elytrixquests/patch/NewYearBridge", "onSnowballHit") == 1,
+                "snowball handler missing");
+        require(countMethod(method(tracking2, "onFireworkLaunch"),
+                "ru/rooyzee/elytrixquests/patch/NewYearBridge", "onFireworkLaunch") == 1,
+                "firework handler missing");
+        require(countMethod(method(tracking2, "onChat"),
+                "ru/rooyzee/elytrixquests/patch/NewYearBridge", "handleChat") == 1,
+                "new year greeting hook missing");
+        require(countMethod(method(tracking2, "onCommand"),
+                "ru/rooyzee/elytrixquests/patch/NewYearBridge", "checkCommand") == 1,
+                "new year gift hook missing");
+        MethodNode unlock = method(manager2, "isLevelUnlocked");
+        boolean nyUnlock = false;
+        for (AbstractInsnNode insn : unlock.instructions) {
+            if (insn instanceof IntInsnNode n && n.operand == 4) nyUnlock = true;
+        }
+        require(nyUnlock, "level 4 is not force-unlocked");
+        require(quests.contains("Снежная перестрелка"), "NY quest 1 missing");
+        require(quests.contains("С наступающим Новым Годом"), "NY quest 2 missing");
+        require(quests.contains("material: SPRUCE_SAPLING"), "NY quest 3 missing");
+        require(quests.contains("Праздничный салют"), "NY quest 4 missing");
+        require(quests.contains("Праздничный подарок"), "NY quest 5 missing");
+
         System.out.println("VerifyQuestPatch: all checks passed (" + entries.size() + " JAR entries)");
     }
 
@@ -164,8 +190,10 @@ public final class VerifyQuestPatch {
                         require(call.itf, entry.getKey() + " " + method.name
                                 + ": INVOKEINTERFACE without interface flag at " + call.owner + "." + call.name);
                     } else if (opcode == Opcodes.INVOKEVIRTUAL
-                            || opcode == Opcodes.INVOKESPECIAL
-                            || opcode == Opcodes.INVOKESTATIC) {
+                            || opcode == Opcodes.INVOKESPECIAL) {
+                        // INVOKESTATIC may legally reference an interface
+                        // static method (e.g. java/util/Set.of), so it is
+                        // not checked here.
                         require(!call.itf, entry.getKey() + " " + method.name
                                 + ": invoke opcode " + opcode + " has interface flag at "
                                 + call.owner + "." + call.name);

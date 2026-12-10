@@ -363,163 +363,86 @@ levels:
     name: "Новогодние квесты"
     quests:
       1:
-        name: "Снежный запас"
+        name: "Снежная перестрелка"
         lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПодбери 16 снежков"
-          - "&#F8BEFB&l┃ &fСнежки должны попасть в инвентарь"
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПопади снежком по 10 разным игрокам"
+          - "&#F8BEFB&l┃ &fОдин игрок засчитывается только один раз"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
           - "&#F8BEFB&l┃ &f5 000 &#F8BEFBМонет"
           - "&#F8BEFB&l┃ &#F8BEFBКоинов &f10"
         icon: SNOWBALL
-        type: ITEM_PICKUP
-        material: SNOWBALL
-        amount: 16
+        type: COMMAND_TRIGGER
+        trigger: "ny-internal-snowball"
+        amount: 10
         rewards:
           - "eco give %player% 5000"
           - "p give %player% 10"
       2:
-        name: "Расчистка снега"
+        name: "Поздравления"
         lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBСломай 32 блока снега"
-          - "&#F8BEFB&l┃ &fПредмет: &#F8BEFBSnow Block"
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПоздравь 5 разных игроков"
+          - "&#F8BEFB&l┃ &fНапиши в чат: &#F8BEFBС наступающим Новым Годом <ник>"
+          - "&#F8BEFB&l┃ &fРегистр букв не важен, игрок должен быть онлайн"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &fЗолотые яблоки &7×8"
+          - "&#F8BEFB&l┃ &f7 500 &#F8BEFBМонет"
           - "&#F8BEFB&l┃ &fРжавый ключ &7×1"
-        icon: IRON_SHOVEL
-        type: BREAK_BLOCK
-        material: SNOW_BLOCK
-        amount: 32
+        icon: PAPER
+        type: COMMAND_TRIGGER
+        trigger: "ny-internal-greeting"
+        amount: 5
         rewards:
-          - "minecraft:give %player% golden_apple 8"
+          - "eco give %player% 7500"
           - "evault give %player% rusty 1"
       3:
-        name: "Снежная стройка"
+        name: "Молодая ель"
         lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПоставь 16 блоков снега"
-          - "&#F8BEFB&l┃ &fПредмет: &#F8BEFBSnow Block"
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПосади 5 саженцев ели"
+          - "&#F8BEFB&l┃ &fПредмет: &#F8BEFB Spruce Sapling"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
           - "&#F8BEFB&l┃ &#F8BEFBКоинов &f20"
-          - "&#F8BEFB&l┃ &f7 500 &#F8BEFBМонет"
-        icon: SNOW_BLOCK
-        type: PLACE_BLOCK
-        material: SNOW_BLOCK
-        amount: 16
-        rewards:
-          - "p give %player% 20"
-          - "eco give %player% 7500"
-      4:
-        name: "Зимняя рыбалка"
-        lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПоймай 5 рыб"
-          - "&#F8BEFB&l┃ &fНужна удочка и водоём"
-          - "&#F8BEFB&l┃ "
-          - "&#F8BEFB&l┃ &fНаграда:"
           - "&#F8BEFB&l┃ &f10 000 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &fРжавый ключ &7×1"
-        icon: FISHING_ROD
-        type: FISH_ITEM
+        icon: SPRUCE_SAPLING
+        type: PLACE_BLOCK
+        material: SPRUCE_SAPLING
         amount: 5
         rewards:
+          - "p give %player% 20"
           - "eco give %player% 10000"
-          - "evault give %player% rusty 1"
-      5:
-        name: "Праздничный ужин"
+      4:
+        name: "Праздничный салют"
         lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBСъешь 8 печений"
-          - "&#F8BEFB&l┃ &fПредмет: &#F8BEFBCookie"
-          - "&#F8BEFB&l┃ "
-          - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f25"
-          - "&#F8BEFB&l┃ &fФейерверки &7×16"
-        icon: COOKIE
-        type: CONSUME_ITEM
-        material: COOKIE
-        amount: 8
-        rewards:
-          - "p give %player% 25"
-          - "minecraft:give %player% firework_rocket 16"
-      6:
-        name: "Стражи зимы"
-        lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBУбей 10 зимогоров"
-          - "&#F8BEFB&l┃ &fМоб: &#F8BEFBStray"
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBЗапусти 32 фейерверка на спавне"
+          - "&#F8BEFB&l┃ &fМир: &#F8BEFBspawn"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
           - "&#F8BEFB&l┃ &f15 000 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &fРжавые ключи &7×2"
-        icon: BOW
-        type: KILL_MOB
-        entity: STRAY
-        amount: 10
+          - "&#F8BEFB&l┃ &fРжавый ключ &7×1"
+        icon: FIREWORK_ROCKET
+        type: COMMAND_TRIGGER
+        trigger: "ny-internal-firework"
+        amount: 32
         rewards:
           - "eco give %player% 15000"
-          - "evault give %player% rusty 2"
-      7:
-        name: "Ледовый марафон"
+          - "evault give %player% rusty 1"
+      5:
+        name: "Праздничный подарок"
         lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПройди 2000 блоков"
-          - "&#F8BEFB&l┃ &fСчитается обычное перемещение"
+          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBПодари 5 разным игрокам по 10 000 монет"
+          - "&#F8BEFB&l┃ &fКоманда: &#F8BEFB/pay <ник> 10000"
+          - "&#F8BEFB&l┃ &fОдин игрок засчитывается только один раз"
           - "&#F8BEFB&l┃ "
           - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f30"
-          - "&#F8BEFB&l┃ &f10 000 &#F8BEFBМонет"
-        icon: PACKED_ICE
-        type: TRAVEL_DISTANCE
-        amount: 2000
-        rewards:
-          - "p give %player% 30"
-          - "eco give %player% 10000"
-      8:
-        name: "Снежная битва"
-        lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBУбей 3 игроков"
-          - "&#F8BEFB&l┃ &fГде: &#F8BEFBГде угодно"
-          - "&#F8BEFB&l┃ "
-          - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &fЗолотые яблоки &7×16"
-          - "&#F8BEFB&l┃ &fРжавые ключи &7×2"
-        icon: CROSSBOW
-        type: KILL_PLAYER
-        amount: 3
-        rewards:
-          - "minecraft:give %player% golden_apple 16"
-          - "evault give %player% rusty 2"
-      9:
-        name: "Декабрьское зачарование"
-        lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBЗачаруй 3 предмета"
-          - "&#F8BEFB&l┃ &fНужен стол зачарований"
-          - "&#F8BEFB&l┃ "
-          - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f40"
-          - "&#F8BEFB&l┃ &f20 000 &#F8BEFBМонет"
-        icon: ENCHANTING_TABLE
-        type: ENCHANT_ITEM
-        amount: 3
-        rewards:
-          - "p give %player% 40"
-          - "eco give %player% 20000"
-      10:
-        name: "Встреть Новый год"
-        lore:
-          - "&#F8BEFB&l┃ &fЗадание: &#F8BEFBНажми и встреть Новый год!"
-          - "&#F8BEFB&l┃ &fФинальное задание новогоднего уровня"
-          - "&#F8BEFB&l┃ "
-          - "&#F8BEFB&l┃ &fНаграда:"
-          - "&#F8BEFB&l┃ &f50 000 &#F8BEFBМонет"
-          - "&#F8BEFB&l┃ &#F8BEFBКоинов &f50"
-          - "&#F8BEFB&l┃ &fЗачарованное золотое яблоко &7×1"
+          - "&#F8BEFB&l┃ &f25 000 &#F8BEFBМонет"
           - "&#F8BEFB&l┃ &fРжавые ключи &7×2"
           - "&#F8BEFB&l┃ &fПустотный ключ &7×1"
-        icon: FIREWORK_ROCKET
-        type: MANUAL_CLICK
-        amount: 1
+        icon: CHEST
+        type: COMMAND_TRIGGER
+        trigger: "ny-internal-gift"
+        amount: 5
         rewards:
-          - "eco give %player% 50000"
-          - "p give %player% 50"
-          - "minecraft:give %player% enchanted_golden_apple 1"
+          - "eco give %player% 25000"
           - "evault give %player% rusty 2"
           - "evault give %player% void 1"
