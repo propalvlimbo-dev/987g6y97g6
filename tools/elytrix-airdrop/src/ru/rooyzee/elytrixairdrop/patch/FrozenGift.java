@@ -40,10 +40,15 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.event.server.ServerCommandEvent;
+import org.bukkit.entity.HumanEntity;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -61,7 +66,7 @@ import ru.rooyzee.elytrixairdrop.utils.ColorUtil;
  * loot. Self-contained: no schematic, region or new Airdrop enum value.
  */
 public final class FrozenGift implements Listener {
-    private enum Phase { FROZEN, OPEN }
+    private enum Phase { FROZEN, MELTING, OPEN }
 
     private final Main plugin;
     private BukkitTask task;
@@ -80,6 +85,12 @@ public final class FrozenGift implements Listener {
     private TextDisplay display;
     private String lastDisplayText;
     private int tickCounter;
+    private final List<Location> meltQueue = new ArrayList<>();
+    private int meltIndex;
+    private long nextMeltAt;
+    private Inventory lootInventory;
+    private final Set<UUID> tookLoot = new HashSet<>();
+    private final Set<UUID> lootedPlayers = new HashSet<>();
     private final Map<UUID, Long> frozenUntil = new HashMap<>();
     private final Map<UUID, Location> frozenAt = new HashMap<>();
     private static FrozenGift instance;
@@ -117,7 +128,9 @@ public final class FrozenGift implements Listener {
             case "active": return active ? "true" : "false";
             case "status":
                 if (!active) return "&7Ожидается";
-                return phase == Phase.FROZEN ? "&#F8BEFBЗаморожен" : "&aОткрыт";
+                if (phase == Phase.FROZEN) return "&#F8BEFBЗаморожен";
+                if (phase == Phase.MELTING) return "&bТает";
+                return "&aОткрыт";
             case "clicks": return String.valueOf(clicks);
             case "clicks_needed": return String.valueOf(clicksNeeded);
             case "clicks_left": return String.valueOf(Math.max(0, clicksNeeded - clicks));
@@ -156,6 +169,7 @@ public final class FrozenGift implements Listener {
 
     // ---------- lifecycle ----------
     private void tick() {
+        if (phase == Phase.MELTING) processMelt();
         enforceFrozenPlayers();
         if (++tickCounter % 4 != 0) return;
         long now = System.currentTimeMillis();
@@ -165,7 +179,7 @@ public final class FrozenGift implements Listener {
         }
         updateBar();
         tickRegionEffects(now);
-        if (now >= phaseEndsAt) finish(phase == Phase.FROZEN ? "frozen-timeout" : "open-timeout");
+        if (phase != Phase.MELTING && now >= phaseEndsAt) finish(phase == Phase.FROZEN ? "frozen-timeout" : "open-timeout");
     }
 
     private void enforceFrozenPlayers() {
@@ -194,9 +208,9 @@ public final class FrozenGift implements Listener {
         String time = (seconds / 60) + "м " + (seconds % 60) + "с";
         for (Player player : chestLoc.getWorld().getPlayers()) {
             if (player.getGameMode() == GameMode.SPECTATOR || player.isDead() || !inRegion(player.getLocation())) continue;
-            if (phase == Phase.FROZEN) {
-                sendActionBar(player, "&#F8BEFB❄ Замороженный подарок &8│ &fРазморозка: &#F8BEFB" + clicks + "/" + clicksNeeded + " &8│ &fОсталось: &#F8BEFB" + time);
-                if (player.getGameMode() == GameMode.SURVIVAL || player.getGameMode() == GameMode.ADVENTURE) {
+            if (phase == Phase.FROZEN || phase == Phase.MELTING) {
+                sendActionBar(player, "&#F8BEFB🎁 Замороженный подарок &8│ &#F8BEFB" + clicks + "/" + clicksNeeded);
+                if (phase == Phase.FROZEN && (player.getGameMode() == GameMode.SURVIVAL || player.getGameMode() == GameMode.ADVENTURE)) {
                     if (!frozenUntil.containsKey(player.getUniqueId()) && ThreadLocalRandom.current().nextInt(100) < 5) {
                         frozenUntil.put(player.getUniqueId(), now + 2000L);
                         frozenAt.put(player.getUniqueId(), player.getLocation().clone());
@@ -206,7 +220,7 @@ public final class FrozenGift implements Listener {
                     }
                 }
             } else {
-                sendActionBar(player, "&#F8BEFB🎁 Сундук открыт! &8│ &fИсчезнет через: &#F8BEFB" + time);
+                sendActionBar(player, "&#F8BEFB🎁 Замороженный подарок &8│ &aОткрыт &8│ &f" + time);
             }
         }
         frozenUntil.keySet().removeIf(id -> { Player p = playerById(id); return p == null || !inRegion(p.getLocation()); });
@@ -299,21 +313,57 @@ public final class FrozenGift implements Listener {
                 }
     }
 
+    /** Starts the staged melt: the cube melts layer by layer over ~3 seconds. */
     private void melt() {
-        World world = chestLoc.getWorld();
-        for (Location loc : iceBlocks) {
-            BlockData data = originals.get(loc);
-            Block block = world.getBlockAt(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
-            if (data != null) block.setBlockData(data); else block.setType(Material.AIR);
+        phase = Phase.MELTING;
+        meltQueue.clear();
+        meltQueue.addAll(iceBlocks);
+        meltQueue.sort((a, b) -> Integer.compare(b.getBlockY(), a.getBlockY()));
+        meltIndex = 0;
+        nextMeltAt = System.currentTimeMillis();
+        updateDisplayText(String.join("\n",
+            "&#F8BEFB&lЗАМОРОЖЕННЫЙ ПОДАРОК",
+            "&bГлыба тает...",
+            "&fСундук вот-вот откроется!"));
+        if (chestLoc != null && chestLoc.getWorld() != null) {
+            chestLoc.getWorld().playSound(chestLoc, Sound.BLOCK_GLASS_BREAK, 1.0f, 0.8f);
+            chestLoc.getWorld().spawnParticle(Particle.SNOWFLAKE, chestLoc.clone().add(0.5, 1.5, 0.5), 80, 0.9, 0.9, 0.9);
         }
-        iceBlocks.clear();
-        fillChest(world);
+    }
+
+    private void processMelt() {
+        if (chestLoc == null || chestLoc.getWorld() == null) { finish("disable"); return; }
+        long now = System.currentTimeMillis();
+        if (now < nextMeltAt) return;
+        nextMeltAt = now + 250L;
+        World world = chestLoc.getWorld();
+        int perStep = Math.max(2, (meltQueue.size() + 11) / 12);
+        for (int i = 0; i < perStep && meltIndex < meltQueue.size(); i++, meltIndex++) {
+            Location loc = meltQueue.get(meltIndex);
+            Block block = world.getBlockAt(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+            BlockData data = originals.get(loc);
+            if (data != null) block.setBlockData(data); else block.setType(Material.AIR);
+            Location effect = loc.clone().add(0.5, 0.5, 0.5);
+            world.spawnParticle(Particle.SNOWFLAKE, effect, 8, 0.3, 0.3, 0.3);
+            world.spawnParticle(Particle.DRIPPING_WATER, effect, 5, 0.3, 0.2, 0.3);
+            world.spawnParticle(Particle.FLAME, effect, 2, 0.2, 0.2, 0.2);
+        }
+        world.playSound(chestLoc, Sound.BLOCK_LAVA_EXTINGUISH, 0.5f, 1.2f);
+        if (meltIndex >= meltQueue.size()) {
+            iceBlocks.clear();
+            meltQueue.clear();
+            completeMelt(world);
+        }
+    }
+
+    private void completeMelt(World world) {
+        createLootInventory(world);
         phase = Phase.OPEN;
         phaseEndsAt = System.currentTimeMillis() + openSeconds() * 1000L;
         updateDisplayText(String.join("\n",
             "&#F8BEFB&lЗАМОРОЖЕННЫЙ ПОДАРОК",
-            "&aГлыба растоплена!",
-            "&fСундук открыт — &#F8BEFBзабирайте подарок"));
+            "&aГлыба растаяла!",
+            "&fКликните по сундуку — &#F8BEFBзабирайте подарок"));
         if (bar != null) bar.setProgress(1.0);
         world.playSound(chestLoc, Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
         world.spawnParticle(Particle.FIREWORK, chestLoc.clone().add(0.5, 1.5, 0.5), 60, 0.6, 0.6, 0.6);
@@ -325,9 +375,9 @@ public final class FrozenGift implements Listener {
             ""));
     }
 
-    private void fillChest(World world) {
-        Block block = world.getBlockAt(chestLoc.getBlockX(), chestLoc.getBlockY(), chestLoc.getBlockZ());
-        if (!(block.getState() instanceof Container container)) return;
+    /** Peaceful-airdrop style chest: one shared GUI, all loot inside at once (no waves). */
+    private void createLootInventory(World world) {
+        lootInventory = Bukkit.createInventory(null, 54, ColorUtil.colorize("&#F8BEFBЗамороженный подарок"));
         int nearby = 0;
         for (Player player : world.getPlayers())
             if (player.getGameMode() != GameMode.SPECTATOR && player.getLocation().distanceSquared(chestLoc) <= 400.0) nearby++;
@@ -335,13 +385,13 @@ public final class FrozenGift implements Listener {
         @SuppressWarnings("unchecked")
         List<ItemStack> loot = (List<ItemStack>) (List<?>) plugin.getAirdropManager().getLootFileService().rollRewards(nearby, amount);
         List<Integer> slots = new ArrayList<>();
-        for (int i = 0; i < container.getInventory().getSize(); i++) slots.add(i);
+        for (int i = 0; i < lootInventory.getSize(); i++) slots.add(i);
         Collections.shuffle(slots);
         int index = 0;
         for (ItemStack item : loot) {
             if (item == null) continue;
-            if (index < slots.size()) container.getInventory().setItem(slots.get(index++), item);
-            else container.getInventory().addItem(item);
+            if (index < slots.size()) lootInventory.setItem(slots.get(index++), item);
+            else lootInventory.addItem(item);
         }
     }
 
@@ -364,6 +414,12 @@ public final class FrozenGift implements Listener {
                 "&#F8BEFB&l┃ &fГлыбу не успели разморозить: &#F8BEFB" + chestLoc.getBlockX() + ", " + chestLoc.getBlockY() + ", " + chestLoc.getBlockZ(),
                 ""));
         }
+        if (lootInventory != null) {
+            for (HumanEntity viewer : new ArrayList<>(lootInventory.getViewers())) viewer.closeInventory();
+            lootInventory = null;
+        }
+        tookLoot.clear();
+        lootedPlayers.clear();
         cleanupState();
         nextSpawnAt = System.currentTimeMillis() + intervalSeconds() * 1000L;
     }
@@ -396,7 +452,11 @@ public final class FrozenGift implements Listener {
         for (Player player : Bukkit.getOnlinePlayers()) bar.addPlayer(player);
         long seconds = Math.max(0, (phaseEndsAt - System.currentTimeMillis() + 999) / 1000);
         String time = (seconds / 60) + "м " + (seconds % 60) + "с";
-        if (phase == Phase.FROZEN) {
+        if (phase == Phase.MELTING) {
+            bar.setTitle(ColorUtil.colorize("&#F8BEFBЗамороженный подарок &8│ &f" + chestLoc.getBlockX() + " " + chestLoc.getBlockY() + " " + chestLoc.getBlockZ()
+                + " &8│ &bГлыба тает..."));
+            bar.setProgress(1.0);
+        } else if (phase == Phase.FROZEN) {
             int remaining = Math.max(0, clicksNeeded - clicks);
             bar.setTitle(ColorUtil.colorize("&#F8BEFBЗамороженный подарок &8│ &f" + chestLoc.getBlockX() + " " + chestLoc.getBlockY() + " " + chestLoc.getBlockZ()
                 + " &8│ &fРазморозка: &#F8BEFB" + clicks + "/" + clicksNeeded + " &8│ &f" + time));
@@ -462,7 +522,22 @@ public final class FrozenGift implements Listener {
         if (!isOurBlock(block)) return;
         event.setCancelled(true);
         Player player = event.getPlayer();
-        if (phase == Phase.OPEN) return;
+        if (phase == Phase.MELTING) {
+            player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &bГлыба уже тает..."));
+            return;
+        }
+        if (phase == Phase.OPEN) {
+            if (block.getType() != Material.CHEST) return;
+            if (lootedPlayers.contains(player.getUniqueId())) {
+                player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &cВы уже забрали лут из этого подарка"));
+                return;
+            }
+            if (lootInventory != null) {
+                player.openInventory(lootInventory);
+                player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, 0.8f, 1.0f);
+            }
+            return;
+        }
         if (block.getType() == Material.CHEST) {
             player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &fПодарок заморожен! Разморозьте глыбу &#F8BEFBогнивом &f— осталось кликов: &#F8BEFB" + Math.max(0, clicksNeeded - clicks)));
             return;
@@ -499,6 +574,34 @@ public final class FrozenGift implements Listener {
         }
         damageable.setDamage(damage);
         hand.setItemMeta(damageable);
+    }
+
+    // ---------- peaceful-style chest GUI ----------
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onLootClick(InventoryClickEvent event) {
+        if (lootInventory == null || event.getView() == null || event.getView().getTopInventory() != lootInventory) return;
+        Inventory clicked = event.getClickedInventory();
+        if (clicked == lootInventory) {
+            ItemStack cursor = event.getCursor();
+            if (cursor != null && cursor.getType() != Material.AIR) { event.setCancelled(true); return; }
+            if (event.getCurrentItem() != null && event.getCurrentItem().getType() != Material.AIR
+                && event.getWhoClicked() instanceof Player player) tookLoot.add(player.getUniqueId());
+        } else if (event.getAction() != null && event.getAction().name().equals("MOVE_TO_OTHER_INVENTORY")) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onLootDrag(InventoryDragEvent event) {
+        if (lootInventory == null || event.getView() == null || event.getView().getTopInventory() != lootInventory) return;
+        int topSize = lootInventory.getSize();
+        if (event.getRawSlots().stream().anyMatch(slot -> slot < topSize)) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onLootClose(InventoryCloseEvent event) {
+        if (lootInventory == null || event.getInventory() != lootInventory) return;
+        if (event.getPlayer() instanceof Player player && tookLoot.remove(player.getUniqueId())) lootedPlayers.add(player.getUniqueId());
     }
 
     // ---------- protection ----------

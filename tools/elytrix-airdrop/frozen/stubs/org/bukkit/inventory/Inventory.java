@@ -5,4 +5,5 @@ public interface Inventory {
  void setItem(int index, ItemStack item);
  int getSize();
  void clear();
+ java.util.List<org.bukkit.entity.HumanEntity> getViewers();
 }

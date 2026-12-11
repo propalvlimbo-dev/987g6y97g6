@@ -19,6 +19,7 @@ public interface Player {
  void playSound(Location location, Sound sound, float volume, float pitch);
  boolean teleport(Location location);
  void setFreezeTicks(int ticks);
+ org.bukkit.inventory.InventoryView openInventory(org.bukkit.inventory.Inventory inventory);
  Spigot spigot();
  class Spigot { public void sendMessage(net.md_5.bungee.api.ChatMessageType type, net.md_5.bungee.api.chat.BaseComponent... components){} }
 }
