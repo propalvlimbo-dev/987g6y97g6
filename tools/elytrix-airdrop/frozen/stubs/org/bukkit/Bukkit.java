@@ -13,5 +13,6 @@ public final class Bukkit {
  public static PluginManager getPluginManager(){return null;}
  public static World getWorld(String name){return null;}
  public static Collection<? extends Player> getOnlinePlayers(){return null;}
+ public static java.util.List<World> getWorlds(){return null;}
  public static BossBar createBossBar(String title, BarColor color, BarStyle style, BarFlag... flags){return null;}
 }

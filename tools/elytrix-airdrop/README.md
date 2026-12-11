@@ -145,3 +145,5 @@ Local bytecode/build and stub tests do not replace live server testing.
 - Настройки (секция `frozen-gift` в config.yml; если секции нет — работают значения по умолчанию): `enabled`, `interval-seconds` (3600), `clicks-needed` (500), `duration-minutes` (10), `open-minutes` (3), `min-online` (3), `world` (по умолчанию мир из `world`).
 
 Сборка TEST26: `ElytrixAirdrop-TEST25.jar` + скомпилированный `FrozenGift` (стабы API в `frozen/stubs`, компиляция ECJ) + хук `FrozenGift.install` в `Main.onEnable` (`frozen/AddFrozenHook`). Проверено: компиляция без ошибок, ASM CheckClassAdapter (FrozenGift, Phase, Main — OK, хук на месте), целостность JAR. **На живом сервере не тестировалось** — проверить на копии: спавн и координаты, клики огнивом и износ, разморозку и лут, восстановление местности, `/frozengift` команды.
+
+TEST27 (фикс запуска по живому тесту): ручной старт больше не блокируется минимумом онлайна и идущим аирдропом; при неудаче выводится точная причина (мир/площадка); поиск места — 150 попыток по диапазону плюс запасной поиск в радиусе ±120 блоков от случайных игроков; мир ищется по цепочке frozen-gift.world → world → spawn/world → первый мир сервера.

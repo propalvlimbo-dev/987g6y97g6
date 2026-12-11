@@ -93,23 +93,28 @@ public final class FrozenGift implements Listener {
     private void tick() {
         long now = System.currentTimeMillis();
         if (phase == null) {
-            if (enabled() && now >= nextSpawnAt) trySpawn(now);
+            if (enabled() && now >= nextSpawnAt) trySpawn(now, false);
             return;
         }
         updateBar();
         if (now >= phaseEndsAt) finish(phase == Phase.FROZEN ? "frozen-timeout" : "open-timeout");
     }
 
-    private void trySpawn(long now) {
-        if (Bukkit.getOnlinePlayers().size() < minOnline()) { nextSpawnAt = now + 60_000L; return; }
-        if (plugin.getAirdropManager().getActive() != null) { nextSpawnAt = now + 60_000L; return; }
+    /** Returns null on success, otherwise a human-readable reason. */
+    private String trySpawn(long now, boolean force) {
+        if (!force && Bukkit.getOnlinePlayers().size() < minOnline()) { nextSpawnAt = now + 60_000L; return "мало онлайна"; }
+        if (!force && plugin.getAirdropManager().getActive() != null) { nextSpawnAt = now + 60_000L; return "идёт аирдроп"; }
         String worldName = cfg().getString("frozen-gift.world", cfg().getString("world", "world"));
         World world = Bukkit.getWorld(worldName);
-        if (world == null) { nextSpawnAt = now + 60_000L; return; }
+        if (world == null) world = Bukkit.getWorld("spawn");
+        if (world == null) world = Bukkit.getWorld("world");
+        if (world == null && !Bukkit.getWorlds().isEmpty()) world = Bukkit.getWorlds().get(0);
+        if (world == null) { nextSpawnAt = now + 60_000L; return "мир \u00ab" + worldName + "\u00bb не найден на сервере"; }
         int minX = cfg().getInt("spawn.min-x", -1000), maxX = cfg().getInt("spawn.max-x", 1000);
         int minZ = cfg().getInt("spawn.min-z", -1000), maxZ = cfg().getInt("spawn.max-z", 1000);
         Location chest = findSpot(world, minX, maxX, minZ, maxZ);
-        if (chest == null) { nextSpawnAt = now + 60_000L; return; }
+        if (chest == null) chest = findSpotNearPlayers(world);
+        if (chest == null) { nextSpawnAt = now + 60_000L; return "не нашлось свободной площадки 3x3x3 в мире " + world.getName() + " (диапазон spawn: " + minX + ".." + maxX + ")"; }
         placeCube(chest);
         clicks = 0;
         clicksNeeded = configuredClicks();
@@ -126,22 +131,42 @@ public final class FrozenGift implements Listener {
             "&#F8BEFB&l┃ &fРазморозьте глыбу льда &#F8BEFBогнивом &f— кликов нужно: &#F8BEFB" + clicksNeeded,
             "&#F8BEFB&l┃ &fГлыба растает сама через: &#F8BEFB" + frozenMinutes() + " мин",
             ""));
+        return null;
+    }
+
+    private Location findSpotNearPlayers(World world) {
+        List<Player> players = new ArrayList<>(world.getPlayers());
+        Collections.shuffle(players);
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (Player player : players) {
+            Location base = player.getLocation();
+            for (int attempt = 0; attempt < 40; attempt++) {
+                int x = base.getBlockX() + random.nextInt(-120, 121);
+                int z = base.getBlockZ() + random.nextInt(-120, 121);
+                Location spot = checkSpot(world, x, z);
+                if (spot != null) return spot;
+            }
+        }
+        return null;
+    }
+
+    private Location checkSpot(World world, int x, int z) {
+        int y = world.getHighestBlockYAt(x, z);
+        Block ground = world.getBlockAt(x, y, z);
+        if (!ground.isSolid() || ground.getType() == Material.WATER || ground.getType() == Material.LAVA) return null;
+        if (ground.getType().name().endsWith("_LEAVES")) return null;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = 1; dy <= 3; dy++)
+                for (int dz = -1; dz <= 1; dz++)
+                    if (world.getBlockAt(x + dx, y + dy, z + dz).getType() != Material.AIR) return null;
+        return new Location(world, x, y + 2, z);
     }
 
     private Location findSpot(World world, int minX, int maxX, int minZ, int maxZ) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        for (int attempt = 0; attempt < 40; attempt++) {
-            int x = random.nextInt(minX, maxX + 1);
-            int z = random.nextInt(minZ, maxZ + 1);
-            int y = world.getHighestBlockYAt(x, z);
-            Block ground = world.getBlockAt(x, y, z);
-            if (!ground.isSolid() || ground.getType() == Material.WATER || ground.getType() == Material.LAVA) continue;
-            boolean clear = true;
-            for (int dx = -1; dx <= 1 && clear; dx++)
-                for (int dy = 1; dy <= 3 && clear; dy++)
-                    for (int dz = -1; dz <= 1; dz++)
-                        if (world.getBlockAt(x + dx, y + dy, z + dz).getType() != Material.AIR) { clear = false; break; }
-            if (clear) return new Location(world, x, y + 2, z);
+        for (int attempt = 0; attempt < 150; attempt++) {
+            Location spot = checkSpot(world, random.nextInt(minX, maxX + 1), random.nextInt(minZ, maxZ + 1));
+            if (spot != null) return spot;
         }
         return null;
     }
@@ -385,8 +410,8 @@ public final class FrozenGift implements Listener {
         switch (action) {
             case "start" -> {
                 if (phase != null) { if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &cЗамороженный подарок уже активен")); }
-                else { nextSpawnAt = 0L; trySpawn(System.currentTimeMillis());
-                    if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» " + (phase != null ? "&aЗамороженный подарок запущен" : "&cНе удалось найти место для подарка"))); }
+                else { nextSpawnAt = 0L; String error = trySpawn(System.currentTimeMillis(), true);
+                    if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» " + (error == null ? "&aЗамороженный подарок запущен" : "&cНе удалось запустить: " + error))); }
             }
             case "stop" -> { if (phase != null) finish("manual"); if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &aЗамороженный подарок завершён")); }
             case "tp" -> { if (player != null && chestLoc != null) player.teleport(chestLoc.clone().add(2.5, 1.0, 2.5)); }
