@@ -24,9 +24,7 @@ items:
     name: '&7« &#9FD8FFЗамороженный подарок &7»'
     lore:
       - '&#F8BEFB&l┃ '
-      - '&#F8BEFB&l┃ &fСтатус: %frozengift_status%'
       - '&#F8BEFB&l┃ &fДо начала / осталось: &#F8BEFB%frozengift_time%'
-      - '&#F8BEFB&l┃ &fРазморозка: &#F8BEFB%frozengift_clicks%/%frozengift_clicks_needed%'
       - '&#F8BEFB&l┃ &fКоординаты: &#F8BEFB%frozengift_location%'
       - '&#F8BEFB&l┃ &fСуть: &#F8BEFBразморозить подарок огнивом'
       - '&#F8BEFB&l┃ '

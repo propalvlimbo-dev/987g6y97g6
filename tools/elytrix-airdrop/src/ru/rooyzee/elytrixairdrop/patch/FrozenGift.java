@@ -235,6 +235,8 @@ public final class FrozenGift implements Listener {
         lastShownRemaining = -1;
         hologram = null;
         spawnDisplay(chest);
+        plugin.getLogger().info("FrozenGift spawned at " + chest.getBlockX() + " " + chest.getBlockY() + " " + chest.getBlockZ()
+            + " (clicks=" + clicksNeeded + ", thawMinutes=" + frozenMinutes() + ", openSeconds=" + openSeconds() + ", region=" + regionRadius() + ")");
         bar = Bukkit.createBossBar("", BarColor.BLUE, BarStyle.SOLID);
         updateBar();
         broadcast(List.of(
@@ -413,7 +415,7 @@ public final class FrozenGift implements Listener {
             display.setBackgroundColor(Color.fromARGB(0));
             display.setShadowed(false);
             display.setSeeThrough(false);
-            display.setPersistent(true);
+            display.setPersistent(false);
             lastDisplayText = null;
             updateDisplayText(String.join("\n", frozenLines()));
         } catch (Throwable t) {
@@ -425,7 +427,6 @@ public final class FrozenGift implements Listener {
         if (display == null || chestLoc == null) return;
         if (!display.isValid()) { display = null; spawnDisplay(chestLoc); if (display == null) return; }
         String text = ColorUtil.colorize(raw);
-        if (text.equals(lastDisplayText)) return;
         lastDisplayText = text;
         display.setText(text);
     }
@@ -482,6 +483,7 @@ public final class FrozenGift implements Listener {
         block.getWorld().spawnParticle(Particle.FLAME, effect, 6, 0.25, 0.25, 0.25);
         block.getWorld().spawnParticle(Particle.SNOWFLAKE, effect, 4, 0.3, 0.3, 0.3);
         player.playSound(block.getLocation(), Sound.ITEM_FLINTANDSTEEL_USE, 0.6f, 1.2f);
+        updateDisplayText(String.join("\n", frozenLines()));
         if (clicks >= clicksNeeded) melt();
     }
 
@@ -579,10 +581,12 @@ public final class FrozenGift implements Listener {
 
     @EventHandler
     public void onDisable(PluginDisableEvent event) {
-        if (event.getPlugin() == plugin) {
-            if (task != null) task.cancel();
-            if (phase != null) finish("disable");
-            if (bar != null) { bar.removeAll(); bar = null; }
-        }
+        if (event.getPlugin() != plugin) return;
+        try { if (task != null) task.cancel(); } catch (Throwable ignored) { }
+        try { if (display != null) display.remove(); } catch (Throwable ignored) { }
+        display = null;
+        try { if (bar != null) bar.removeAll(); } catch (Throwable ignored) { }
+        bar = null;
+        try { if (phase != null) finish("disable"); } catch (Throwable ignored) { }
     }
 }

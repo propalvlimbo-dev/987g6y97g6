@@ -20,5 +20,5 @@ public interface Player {
  boolean teleport(Location location);
  void setFreezeTicks(int ticks);
  Spigot spigot();
- interface Spigot { void sendMessage(net.md_5.bungee.api.ChatMessageType type, net.md_5.bungee.api.chat.BaseComponent... components); }
+ class Spigot { public void sendMessage(net.md_5.bungee.api.ChatMessageType type, net.md_5.bungee.api.chat.BaseComponent... components){} }
 }
