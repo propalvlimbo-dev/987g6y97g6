@@ -1,0 +1,405 @@
+package ru.rooyzee.elytrixairdrop.patch;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.Container;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockBurnEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockFadeEvent;
+import org.bukkit.event.block.BlockIgniteEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.server.PluginDisableEvent;
+import org.bukkit.event.server.ServerCommandEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.scheduler.BukkitTask;
+import ru.rooyzee.elytrixairdrop.Main;
+import ru.rooyzee.elytrixairdrop.utils.ColorUtil;
+
+/**
+ * Frozen Gift: once an hour a chest spawns inside a 3x3x3 packed-ice cube at
+ * random coordinates. Players thaw it with flint-and-steel clicks (500 by
+ * default); the ice then disappears and the chest keeps the shared airdrop
+ * loot. Self-contained: no schematic, region or new Airdrop enum value.
+ */
+public final class FrozenGift implements Listener {
+    private enum Phase { FROZEN, OPEN }
+
+    private final Main plugin;
+    private BukkitTask task;
+    private long nextSpawnAt;
+    private Phase phase;
+    private Location chestLoc;
+    private final Map<Location, BlockData> originals = new HashMap<>();
+    private final Set<Location> iceBlocks = new HashSet<>();
+    private final Map<UUID, Long> lastClick = new HashMap<>();
+    private int clicks;
+    private int clicksNeeded;
+    private long phaseEndsAt;
+    private String hologram;
+    private BossBar bar;
+    private int lastShownRemaining = -1;
+
+    private FrozenGift(Main plugin) { this.plugin = plugin; }
+
+    public static void install(Main plugin) {
+        FrozenGift gift = new FrozenGift(plugin);
+        Bukkit.getPluginManager().registerEvents(gift, plugin);
+        gift.nextSpawnAt = System.currentTimeMillis() + gift.intervalSeconds() * 1000L;
+        gift.task = Bukkit.getScheduler().runTaskTimer(plugin, gift::tick, 20L, 20L);
+    }
+
+    // ---------- config ----------
+    private FileConfiguration cfg() { return plugin.getConfigManager().getConfig(); }
+    private boolean enabled() { return cfg().getBoolean("frozen-gift.enabled", true); }
+    private long intervalSeconds() { return Math.max(60, cfg().getInt("frozen-gift.interval-seconds", 3600)); }
+    private int configuredClicks() { return Math.max(1, cfg().getInt("frozen-gift.clicks-needed", 500)); }
+    private int frozenMinutes() { return Math.max(1, cfg().getInt("frozen-gift.duration-minutes", 10)); }
+    private int openMinutes() { return Math.max(1, cfg().getInt("frozen-gift.open-minutes", 3)); }
+    private int minOnline() { return Math.max(0, cfg().getInt("frozen-gift.min-online", 3)); }
+
+    // ---------- lifecycle ----------
+    private void tick() {
+        long now = System.currentTimeMillis();
+        if (phase == null) {
+            if (enabled() && now >= nextSpawnAt) trySpawn(now);
+            return;
+        }
+        updateBar();
+        if (now >= phaseEndsAt) finish(phase == Phase.FROZEN ? "frozen-timeout" : "open-timeout");
+    }
+
+    private void trySpawn(long now) {
+        if (Bukkit.getOnlinePlayers().size() < minOnline()) { nextSpawnAt = now + 60_000L; return; }
+        if (plugin.getAirdropManager().getActive() != null) { nextSpawnAt = now + 60_000L; return; }
+        String worldName = cfg().getString("frozen-gift.world", cfg().getString("world", "world"));
+        World world = Bukkit.getWorld(worldName);
+        if (world == null) { nextSpawnAt = now + 60_000L; return; }
+        int minX = cfg().getInt("spawn.min-x", -1000), maxX = cfg().getInt("spawn.max-x", 1000);
+        int minZ = cfg().getInt("spawn.min-z", -1000), maxZ = cfg().getInt("spawn.max-z", 1000);
+        Location chest = findSpot(world, minX, maxX, minZ, maxZ);
+        if (chest == null) { nextSpawnAt = now + 60_000L; return; }
+        placeCube(chest);
+        clicks = 0;
+        clicksNeeded = configuredClicks();
+        phase = Phase.FROZEN;
+        phaseEndsAt = now + frozenMinutes() * 60_000L;
+        lastShownRemaining = -1;
+        hologram = plugin.getHologramManager().createHologram(chest.clone().add(0.5, 2.6, 0.5), frozenLines());
+        bar = Bukkit.createBossBar("", BarColor.BLUE, BarStyle.SOLID);
+        updateBar();
+        broadcast(List.of(
+            "",
+            "&f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBЗамороженный подарок",
+            "&#F8BEFB&l┃ &fКоординаты: &#F8BEFB" + chest.getBlockX() + ", " + chest.getBlockY() + ", " + chest.getBlockZ(),
+            "&#F8BEFB&l┃ &fРазморозьте глыбу льда &#F8BEFBогнивом &f— кликов нужно: &#F8BEFB" + clicksNeeded,
+            "&#F8BEFB&l┃ &fГлыба растает сама через: &#F8BEFB" + frozenMinutes() + " мин",
+            ""));
+    }
+
+    private Location findSpot(World world, int minX, int maxX, int minZ, int maxZ) {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (int attempt = 0; attempt < 40; attempt++) {
+            int x = random.nextInt(minX, maxX + 1);
+            int z = random.nextInt(minZ, maxZ + 1);
+            int y = world.getHighestBlockYAt(x, z);
+            Block ground = world.getBlockAt(x, y, z);
+            if (!ground.isSolid() || ground.getType() == Material.WATER || ground.getType() == Material.LAVA) continue;
+            boolean clear = true;
+            for (int dx = -1; dx <= 1 && clear; dx++)
+                for (int dy = 1; dy <= 3 && clear; dy++)
+                    for (int dz = -1; dz <= 1; dz++)
+                        if (world.getBlockAt(x + dx, y + dy, z + dz).getType() != Material.AIR) { clear = false; break; }
+            if (clear) return new Location(world, x, y + 2, z);
+        }
+        return null;
+    }
+
+    private void placeCube(Location chest) {
+        chestLoc = chest.clone();
+        World world = chest.getWorld();
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dz = -1; dz <= 1; dz++) {
+                    Block block = world.getBlockAt(chest.getBlockX() + dx, chest.getBlockY() + dy, chest.getBlockZ() + dz);
+                    originals.put(block.getLocation(), block.getBlockData().clone());
+                    if (dx == 0 && dy == 0 && dz == 0) block.setType(Material.CHEST);
+                    else { block.setType(Material.PACKED_ICE); iceBlocks.add(block.getLocation()); }
+                }
+    }
+
+    private void melt() {
+        World world = chestLoc.getWorld();
+        for (Location loc : iceBlocks) {
+            BlockData data = originals.get(loc);
+            Block block = world.getBlockAt(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+            if (data != null) block.setBlockData(data); else block.setType(Material.AIR);
+        }
+        iceBlocks.clear();
+        fillChest(world);
+        phase = Phase.OPEN;
+        phaseEndsAt = System.currentTimeMillis() + openMinutes() * 60_000L;
+        plugin.getHologramManager().updateHologram(hologram, List.of(
+            "&#F8BEFB&lЗАМОРОЖЕННЫЙ ПОДАРОК",
+            "&aГлыба растоплена!",
+            "&fСундук открыт — &#F8BEFBзабирайте подарок"));
+        if (bar != null) bar.setProgress(1.0);
+        world.playSound(chestLoc, Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
+        world.spawnParticle(Particle.FIREWORK, chestLoc.clone().add(0.5, 1.5, 0.5), 60, 0.6, 0.6, 0.6);
+        broadcast(List.of(
+            "",
+            "&f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBПодарок разморожен!",
+            "&#F8BEFB&l┃ &fКоординаты: &#F8BEFB" + chestLoc.getBlockX() + ", " + chestLoc.getBlockY() + ", " + chestLoc.getBlockZ(),
+            "&#F8BEFB&l┃ &fСундук исчезнет через: &#F8BEFB" + openMinutes() + " мин",
+            ""));
+    }
+
+    private void fillChest(World world) {
+        Block block = world.getBlockAt(chestLoc.getBlockX(), chestLoc.getBlockY(), chestLoc.getBlockZ());
+        if (!(block.getState() instanceof Container container)) return;
+        int nearby = 0;
+        for (Player player : world.getPlayers())
+            if (player.getGameMode() != GameMode.SPECTATOR && player.getLocation().distanceSquared(chestLoc) <= 400.0) nearby++;
+        int amount = nearby <= 3 ? 10 : nearby <= 6 ? 15 : 25;
+        @SuppressWarnings("unchecked")
+        List<ItemStack> loot = (List<ItemStack>) (List<?>) plugin.getAirdropManager().getLootFileService().rollRewards(nearby, amount);
+        List<Integer> slots = new ArrayList<>();
+        for (int i = 0; i < container.getInventory().getSize(); i++) slots.add(i);
+        Collections.shuffle(slots);
+        int index = 0;
+        for (ItemStack item : loot) {
+            if (item == null) continue;
+            if (index < slots.size()) container.getInventory().setItem(slots.get(index++), item);
+            else container.getInventory().addItem(item);
+        }
+    }
+
+    private void finish(String reason) {
+        if (chestLoc != null && chestLoc.getWorld() != null) {
+            World world = chestLoc.getWorld();
+            List<Location> positions = new ArrayList<>(originals.keySet());
+            for (Location loc : positions) {
+                BlockData data = originals.get(loc);
+                Block block = world.getBlockAt(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+                boolean chestPos = loc.getBlockX() == chestLoc.getBlockX() && loc.getBlockY() == chestLoc.getBlockY() && loc.getBlockZ() == chestLoc.getBlockZ();
+                if (block.getType() == Material.PACKED_ICE || block.getType() == Material.CHEST || chestPos) {
+                    if (block.getState() instanceof Container container) container.getInventory().clear();
+                    if (data != null) block.setBlockData(data); else block.setType(Material.AIR);
+                }
+            }
+            if ("frozen-timeout".equals(reason)) broadcast(List.of(
+                "",
+                "&f☁ &#F8BEFBᴇ&#F6BEFBʟ&#F3BEFBʏ&#F1BFFBᴛ&#EEBFFBʀ&#ECBFFBɪ&#E9BFFBx &7» &#F8BEFBЗамороженный подарок исчез",
+                "&#F8BEFB&l┃ &fГлыбу не успели разморозить: &#F8BEFB" + chestLoc.getBlockX() + ", " + chestLoc.getBlockY() + ", " + chestLoc.getBlockZ(),
+                ""));
+        }
+        cleanupState();
+        nextSpawnAt = System.currentTimeMillis() + intervalSeconds() * 1000L;
+    }
+
+    private void cleanupState() {
+        if (hologram != null) { plugin.getHologramManager().removeHologram(hologram); hologram = null; }
+        if (bar != null) { bar.removeAll(); bar = null; }
+        phase = null;
+        chestLoc = null;
+        originals.clear();
+        iceBlocks.clear();
+        lastClick.clear();
+        clicks = 0;
+    }
+
+    private List<String> frozenLines() {
+        int remaining = Math.max(0, clicksNeeded - clicks);
+        return List.of(
+            "&#F8BEFB&lЗАМОРОЖЕННЫЙ ПОДАРОК",
+            "&fРазморозьте глыбу &#F8BEFBогнивом",
+            "&fОсталось кликов: &#F8BEFB" + remaining);
+    }
+
+    private void updateBar() {
+        if (bar == null || chestLoc == null) return;
+        for (Player player : Bukkit.getOnlinePlayers()) bar.addPlayer(player);
+        long seconds = Math.max(0, (phaseEndsAt - System.currentTimeMillis() + 999) / 1000);
+        String time = (seconds / 60) + "м " + (seconds % 60) + "с";
+        if (phase == Phase.FROZEN) {
+            int remaining = Math.max(0, clicksNeeded - clicks);
+            bar.setTitle(ColorUtil.colorize("&#F8BEFBЗамороженный подарок &8│ &f" + chestLoc.getBlockX() + " " + chestLoc.getBlockY() + " " + chestLoc.getBlockZ()
+                + " &8│ &fРазморозка: &#F8BEFB" + clicks + "/" + clicksNeeded + " &8│ &f" + time));
+            bar.setProgress(clicksNeeded == 0 ? 0 : Math.min(1.0, (double) clicks / clicksNeeded));
+            if (remaining != lastShownRemaining && (remaining % 25 == 0 || remaining <= 10)) {
+                lastShownRemaining = remaining;
+                plugin.getHologramManager().updateHologram(hologram, frozenLines());
+            }
+        } else {
+            bar.setTitle(ColorUtil.colorize("&#F8BEFBЗамороженный подарок &8│ &f" + chestLoc.getBlockX() + " " + chestLoc.getBlockY() + " " + chestLoc.getBlockZ()
+                + " &8│ &aСундук открыт &8│ &f" + time));
+        }
+    }
+
+    private void broadcast(List<String> lines) {
+        for (Player player : Bukkit.getOnlinePlayers())
+            for (String line : lines) player.sendMessage(ColorUtil.colorize(line));
+    }
+
+    private boolean isOurBlock(Block block) {
+        if (phase == null || block == null) return false;
+        Location loc = block.getLocation();
+        if (iceBlocks.contains(loc)) return true;
+        return chestLoc != null && loc.getBlockX() == chestLoc.getBlockX() && loc.getBlockY() == chestLoc.getBlockY() && loc.getBlockZ() == chestLoc.getBlockZ()
+            && loc.getWorld() == chestLoc.getWorld();
+    }
+
+    // ---------- thawing ----------
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onInteract(PlayerInteractEvent event) {
+        if (phase == null || event.getClickedBlock() == null) return;
+        Block block = event.getClickedBlock();
+        if (!isOurBlock(block)) return;
+        event.setCancelled(true);
+        Player player = event.getPlayer();
+        if (phase == Phase.OPEN) return;
+        if (block.getType() == Material.CHEST) {
+            player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &fПодарок заморожен! Разморозьте глыбу &#F8BEFBогнивом &f— осталось кликов: &#F8BEFB" + Math.max(0, clicksNeeded - clicks)));
+            return;
+        }
+        if (event.getAction() != Action.LEFT_CLICK_BLOCK && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        ItemStack hand = player.getInventory().getItemInMainHand();
+        if (hand == null || hand.getType() != Material.FLINT_AND_STEEL) {
+            player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &fГлыбу можно разморозить только &#F8BEFBогнивом"));
+            return;
+        }
+        long now = System.currentTimeMillis();
+        Long last = lastClick.get(player.getUniqueId());
+        if (last != null && now - last < 250L) return;
+        lastClick.put(player.getUniqueId(), now);
+        clicks++;
+        damageFlint(player, hand);
+        Location effect = block.getLocation().add(0.5, 0.7, 0.5);
+        block.getWorld().spawnParticle(Particle.FLAME, effect, 6, 0.25, 0.25, 0.25);
+        block.getWorld().spawnParticle(Particle.SNOWFLAKE, effect, 4, 0.3, 0.3, 0.3);
+        player.playSound(block.getLocation(), Sound.ITEM_FLINTANDSTEEL_USE, 0.6f, 1.2f);
+        if (clicks >= clicksNeeded) melt();
+    }
+
+    private void damageFlint(Player player, ItemStack hand) {
+        ItemMeta meta = hand.getItemMeta();
+        if (!(meta instanceof Damageable damageable)) return;
+        int damage = damageable.getDamage() + 1;
+        if (damage >= hand.getType().getMaxDurability()) {
+            player.getInventory().setItemInMainHand(null);
+            player.playSound(player.getLocation(), Sound.BLOCK_LAVA_EXTINGUISH, 0.7f, 0.8f);
+            player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &cВаше огниво сломалось от разморозки!"));
+            return;
+        }
+        damageable.setDamage(damage);
+        hand.setItemMeta(damageable);
+    }
+
+    // ---------- protection ----------
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBreak(BlockBreakEvent event) { if (isOurBlock(event.getBlock())) event.setCancelled(true); }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBurn(BlockBurnEvent event) { if (isOurBlock(event.getBlock())) event.setCancelled(true); }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onIgnite(BlockIgniteEvent event) { if (isOurBlock(event.getBlock())) event.setCancelled(true); }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onFade(BlockFadeEvent event) { if (isOurBlock(event.getBlock())) event.setCancelled(true); }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onEntityExplode(EntityExplodeEvent event) { event.blockList().removeIf(this::isOurBlock); }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBlockExplode(BlockExplodeEvent event) { event.blockList().removeIf(this::isOurBlock); }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPistonExtend(BlockPistonExtendEvent event) {
+        if (isOurBlock(event.getBlock()) || event.getBlocks().stream().anyMatch(this::isOurBlock)) event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPistonRetract(BlockPistonRetractEvent event) {
+        if (isOurBlock(event.getBlock()) || event.getBlocks().stream().anyMatch(this::isOurBlock)) event.setCancelled(true);
+    }
+
+    // ---------- manual controls: /frozengift start|stop|tp, /ea start frozen ----------
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerCommand(PlayerCommandPreprocessEvent event) {
+        String message = event.getMessage().trim();
+        String[] parts = message.split("\\s+");
+        if (parts.length == 0) return;
+        String root = parts[0].toLowerCase();
+        boolean frozenCommand = root.equals("/frozengift");
+        boolean airdropStart = (root.equals("/ea") || root.equals("/elytrixairdrop")) && parts.length >= 3
+            && parts[1].equalsIgnoreCase("start") && parts[2].equalsIgnoreCase("frozen");
+        if (!frozenCommand && !airdropStart) return;
+        event.setCancelled(true);
+        Player player = event.getPlayer();
+        String action = airdropStart ? "start" : parts.length >= 2 ? parts[1].toLowerCase() : "start";
+        runCommand(player, player.hasPermission("elytrixairdrop.admin"), action);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onServerCommand(ServerCommandEvent event) {
+        String[] parts = event.getCommand().trim().split("\\s+");
+        if (parts.length == 0 || !parts[0].equalsIgnoreCase("frozengift")) return;
+        event.setCancelled(true);
+        runCommand(null, true, parts.length >= 2 ? parts[1].toLowerCase() : "start");
+    }
+
+    private void runCommand(Player player, boolean admin, String action) {
+        if (!admin) { if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &cНет прав")); return; }
+        switch (action) {
+            case "start" -> {
+                if (phase != null) { if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &cЗамороженный подарок уже активен")); }
+                else { nextSpawnAt = 0L; trySpawn(System.currentTimeMillis());
+                    if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» " + (phase != null ? "&aЗамороженный подарок запущен" : "&cНе удалось найти место для подарка"))); }
+            }
+            case "stop" -> { if (phase != null) finish("manual"); if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &aЗамороженный подарок завершён")); }
+            case "tp" -> { if (player != null && chestLoc != null) player.teleport(chestLoc.clone().add(2.5, 1.0, 2.5)); }
+            default -> { if (player != null) player.sendMessage(ColorUtil.colorize("&f☁ &#F8BEFBᴇʟʏᴛʀɪx &7» &f/frozengift start|stop|tp")); }
+        }
+    }
+
+    @EventHandler
+    public void onDisable(PluginDisableEvent event) {
+        if (event.getPlugin() == plugin) {
+            if (task != null) task.cancel();
+            if (phase != null) finish("disable");
+            if (bar != null) { bar.removeAll(); bar = null; }
+        }
+    }
+}
