@@ -1,4 +1,4 @@
-# Краткий обзор событий ElytriX.
+# Активные события и торговцы ElytriX, включая страницы Кладбища и Данжей.
 id: elytrix:events
 provider: default
 type: chest
@@ -10,13 +10,29 @@ items:
     name: '&7« &#F8BEFBАирдропы &7»'
     lore:
       - '&#F8BEFB&l┃ '
-      - '&#F8BEFB&l┃ &fСейчас / старт: &#F8BEFB%elytrixairdrop_time%'
-      - '&#F8BEFB&l┃ &fТип: &#F8BEFB%elytrixairdrop_type%'
-      - '&#F8BEFB&l┃ &fКоординаты: &#F8BEFB%elytrixairdrop_location%'
+      - '&#F8BEFB&l┃ &fДо начала: &#F8BEFB%elytrixairdrop_time%'
+      - '&#F8BEFB&l┃ &fЛокация: &#F8BEFB%elytrixairdrop_location%'
+      - '&#F8BEFB&l┃ &fСуть: &#F8BEFBсражение за припасы'
       - '&#F8BEFB&l┃ '
       - '&7● &fНажмите для подробностей'
     on_click:
       - '[open] elytrix:airdrop_event'
+    tick_speed: 400
+    on_tick: '[update]'
+  frozen_gift:
+    material: packed_ice
+    name: '&7« &#9FD8FFЗамороженный подарок &7»'
+    lore:
+      - '&#F8BEFB&l┃ '
+      - '&#F8BEFB&l┃ &fСтатус: %frozengift_status%'
+      - '&#F8BEFB&l┃ &fДо начала / осталось: &#F8BEFB%frozengift_time%'
+      - '&#F8BEFB&l┃ &fРазморозка: &#F8BEFB%frozengift_clicks%/%frozengift_clicks_needed%'
+      - '&#F8BEFB&l┃ &fКоординаты: &#F8BEFB%frozengift_location%'
+      - '&#F8BEFB&l┃ &fСуть: &#F8BEFBразморозить подарок огнивом'
+      - '&#F8BEFB&l┃ '
+      - '&7● &fНажмите для подробностей'
+    on_click:
+      - '[open] elytrix:frozen_event'
     tick_speed: 20
     on_tick: '[update]'
   talisman:
@@ -24,7 +40,8 @@ items:
     name: '&7« &#F8BEFBЗахват талисмана &7»'
     lore:
       - '&#F8BEFB&l┃ '
-      - '&#F8BEFB&l┃ &fРасписание: &#F8BEFBежедневно в 17:30 МСК'
+      - '&#F8BEFB&l┃ &fРасписание: &#F8BEFBежедневно в 17:30'
+      - '&#F8BEFB&l┃ &fФормат: &#F8BEFBклановое событие'
       - '&#F8BEFB&l┃ &fЦель: &#F8BEFBудержание точки'
       - '&#F8BEFB&l┃ '
       - '&7● &fНажмите для подробностей'
@@ -35,13 +52,15 @@ items:
     name: '&7« &aОпытный торговец &7»'
     lore:
       - '&#F8BEFB&l┃ '
-      - '&#F8BEFB&l┃ &fСтатус / старт: %elytrixtrader_tracker%'
+      - '&#F8BEFB&l┃ &fСледующее появление: &#F8BEFB%elytrixtrader_experienced_time%'
+      - '&#F8BEFB&l┃ &fЛокация: &#F8BEFB%elytrixtrader_experienced_location%'
+      - '&#F8BEFB&l┃ &fКоординаты: &#F8BEFBX %elytrixtrader_experienced_x%, Y %elytrixtrader_experienced_y%, Z %elytrixtrader_experienced_z%'
       - '&#F8BEFB&l┃ &fОплата: &aуровни опыта'
       - '&#F8BEFB&l┃ '
       - '&7● &fНажмите для подробностей'
     on_click:
       - '[open] elytrix:merchant_event'
-    tick_speed: 20
+    tick_speed: 400
     on_tick: '[update]'
   info:
     material: paper
@@ -88,6 +107,9 @@ animation:
   - opcodes:
       - st: airdrops 20
       - sound: 'block.note_block.pling 0.26 1.0'
+  - opcodes:
+      - st: frozen_gift 21
+      - sound: 'block.note_block.pling 0.29 1.15'
   - opcodes:
       - st: exp_merchant 22
       - sound: 'block.note_block.pling 0.32 1.3'

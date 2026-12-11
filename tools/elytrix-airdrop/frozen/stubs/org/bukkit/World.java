@@ -9,4 +9,5 @@ public interface World {
  int getHighestBlockYAt(int x, int z);
  void spawnParticle(Particle particle, Location location, int count, double offsetX, double offsetY, double offsetZ);
  void playSound(Location location, Sound sound, float volume, float pitch);
+ <T extends org.bukkit.entity.Entity> T spawn(Location location, Class<T> clazz);
 }
