@@ -1,2 +1,2 @@
 package org.bukkit.inventory.meta;
-public interface ItemMeta { }
+public interface ItemMeta { void setDisplayName(String name); }

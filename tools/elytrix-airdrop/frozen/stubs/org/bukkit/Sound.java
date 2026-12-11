@@ -5,4 +5,5 @@ public interface Sound {
  Sound ENTITY_PLAYER_LEVELUP = null;
  Sound BLOCK_CHEST_OPEN = null;
  Sound BLOCK_GLASS_BREAK = null;
+ Sound ENTITY_ITEM_PICKUP = null;
 }
